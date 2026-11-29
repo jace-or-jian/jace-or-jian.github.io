@@ -66,13 +66,21 @@ body.theme-editorial::before { display: none; }
   margin-top: 56px;
 }
 
-/* Profile and introduction share only the opening row. */
+/* An independent profile card, separate from the research sections. */
 .theme-editorial .profile-intro {
+  --intro-bleed: min(64px, max(0px, calc((100vw - 1120px - 64px) / 2)));
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
   align-items: start;
-  gap: 56px;
-  padding-bottom: 48px;
+  gap: 28px 56px;
+  width: calc(100% + 2 * var(--intro-bleed));
+  margin-inline: calc(-1 * var(--intro-bleed));
+  margin-bottom: 24px;
+  padding: 40px;
+  border: 1px solid #e0e7f0;
+  border-radius: 18px;
+  background: #f7f9fc;
+  box-shadow: 0 8px 28px rgb(25 52 88 / 5%);
   scroll-margin-top: 88px;
 }
 .theme-editorial .sidebar::after { content: none; }
@@ -135,20 +143,21 @@ body.theme-editorial::before { display: none; }
 .theme-editorial .intro-copy p:last-child { font-weight: 400; }
 .theme-editorial .content-column .hero-actions { margin-top: 16px; }
 .theme-editorial .button { min-height: 40px; padding: 8px 14px; font-size: 14px; border-radius: 5px; }
-.theme-editorial .content-column .research-strip { display: block; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.theme-editorial .content-column .research-strip { grid-column: 1 / -1; display: block; margin-top: 0; padding-top: 20px; border-top: 1px solid var(--line-strong); }
 .theme-editorial .interest-tags { margin-top: 10px; gap: 8px; }
 .theme-editorial .strip-label { font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; }
 .theme-editorial .interest-tag {
   padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: var(--surface-muted);
+  background: #fff;
   font-size: 14px;
   line-height: 1.6;
 }
 .theme-editorial .interest-tag:not(:last-child)::after { content: none; }
 
 .theme-editorial #dynamic-sections > .section-block { border-top: 1px solid var(--line); }
+.theme-editorial #dynamic-sections > #research { border-top: 0; }
 .theme-editorial .content-column .section-heading {
   display: block;
   margin: 0 0 14px;
@@ -408,7 +417,7 @@ body.theme-editorial::before { display: none; }
 @media (min-width: 821px) and (max-width: 1099px) {
   .theme-editorial .desktop-nav { gap: 24px; }
   .theme-editorial .nav-links { gap: 22px; }
-  .theme-editorial .profile-intro { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+  .theme-editorial .profile-intro { grid-template-columns: 200px minmax(0, 1fr); gap: 28px 32px; padding: 32px; }
   .theme-editorial .research-grid { gap: 22px; }
 }
 
@@ -417,7 +426,7 @@ body.theme-editorial::before { display: none; }
     width: min(calc(100% - 40px), 680px);
     margin-top: 28px;
   }
-  .theme-editorial .profile-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: 32px; }
+  .theme-editorial .profile-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px; margin-bottom: 12px; }
   .theme-editorial .sidebar-inner { position: static; padding: 0; border: 0; }
   .theme-editorial .profile { grid-template-columns: 104px minmax(0, 1fr); gap: 0 22px; }
   .theme-editorial .portrait-frame { grid-column: 1; grid-row: 1; width: 104px; height: 104px; margin: 0; }
@@ -437,6 +446,7 @@ body.theme-editorial::before { display: none; }
 
 @media (max-width: 560px) {
   .theme-editorial .page-shell { width: calc(100% - 40px); margin-top: 24px; }
+  .theme-editorial .profile-intro { padding: 24px 20px; border-radius: 14px; gap: 24px; }
   .theme-editorial .profile { grid-template-columns: 88px minmax(0, 1fr); gap: 0 20px; }
   .theme-editorial .portrait-frame { width: 88px; height: 88px; }
   .theme-editorial .profile h1 { font-size: 30px; }
