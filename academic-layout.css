@@ -131,14 +131,14 @@ body.theme-editorial::before { display: none; }
   animation: none;
 }
 .theme-editorial .hero-greeting {
-  margin: 0 0 20px;
+  margin: 0 0 36px;
   color: var(--heading);
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.5;
 }
-.theme-editorial .intro-copy { width: 100%; max-width: none; font-size: 16px; line-height: 1.85; }
+.theme-editorial .intro-copy { width: 100%; max-width: none; font-size: 16px; line-height: 1.85; text-align: justify; text-align-last: left; }
 .theme-editorial .intro-copy p { margin-bottom: 24px; }
 .theme-editorial .intro-copy p:last-child { font-weight: 400; }
 .theme-editorial .content-column .hero-actions { margin-top: 16px; }
@@ -422,6 +422,7 @@ body.theme-editorial::before { display: none; }
 }
 
 @media (max-width: 820px) {
+  .theme-editorial .intro-copy { text-align: left; }
   .theme-editorial .page-shell {
     width: min(calc(100% - 40px), 680px);
     margin-top: 28px;
