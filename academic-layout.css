@@ -138,8 +138,8 @@ body.theme-editorial::before { display: none; }
   letter-spacing: -.02em;
   line-height: 1.5;
 }
-.theme-editorial .intro-copy { max-width: 76ch; font-size: 16px; line-height: 1.8; }
-.theme-editorial .intro-copy p { margin-bottom: 16px; }
+.theme-editorial .intro-copy { width: 100%; max-width: none; font-size: 16px; line-height: 1.85; }
+.theme-editorial .intro-copy p { margin-bottom: 24px; }
 .theme-editorial .intro-copy p:last-child { font-weight: 400; }
 .theme-editorial .content-column .hero-actions { margin-top: 16px; }
 .theme-editorial .button { min-height: 40px; padding: 8px 14px; font-size: 14px; border-radius: 5px; }
