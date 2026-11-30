@@ -383,7 +383,9 @@
           const overview = el("div", "project-overview");
           const scene = renderProjectFigure(item.scene, item.title);
           scene.classList.add("project-scene");
-          overview.append(intro, scene);
+          const visuals = el("div", "project-visuals");
+          visuals.append(scene);
+          overview.append(intro, visuals);
           body.append(overview);
         } else {
           intro.append(renderProjectFigure(item.scene, item.title));
