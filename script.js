@@ -651,7 +651,7 @@
       const sourceRect = image.getBoundingClientRect();
       const viewportPadding = 16;
       const scale = 1.75;
-      const maxWidth = Math.min(720, window.innerWidth - viewportPadding * 2);
+      const maxWidth = window.innerWidth - viewportPadding * 2;
       const maxHeight = window.innerHeight - viewportPadding * 2;
       const isPortrait = image.id === "profile-photo";
 
@@ -667,7 +667,9 @@
           + parseFloat(previewStyle.borderLeftWidth) + parseFloat(previewStyle.borderRightWidth);
         const verticalInset = parseFloat(previewStyle.paddingTop) + parseFloat(previewStyle.paddingBottom)
           + parseFloat(previewStyle.borderTopWidth) + parseFloat(previewStyle.borderBottomWidth);
-        const contentWidth = Math.min(680 - horizontalInset, maxWidth - horizontalInset,
+        // Scale the visible image inside its object-fit container, preserving its ratio.
+        const displayedWidth = Math.min(sourceRect.width, sourceRect.height * aspectRatio);
+        const contentWidth = Math.min(displayedWidth * scale, maxWidth - horizontalInset,
           (maxHeight - verticalInset) * aspectRatio);
         width = contentWidth + horizontalInset;
         height = contentWidth / aspectRatio + verticalInset;
