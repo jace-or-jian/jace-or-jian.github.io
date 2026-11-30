@@ -215,7 +215,9 @@ window.SITE_DATA = {
           caption: "UAV-ISAC system model",
         },
         method: {
-          src: "assets/projects/diffusion-assisted-ekf-framework.png",
+          src: "assets/projects/diffusion-assisted-ekf-framework-preview.webp",
+          url: "assets/projects/diffusion-assisted-ekf-framework.png",
+          loading: "eager",
           alt: "Diffusion-assisted EKF framework: posterior trajectory history conditions DDIM motion sampling, followed by constraint fusion and an EKF measurement update",
           caption: "Diffusion-assisted EKF framework",
           width: 2172,

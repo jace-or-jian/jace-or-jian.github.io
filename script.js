@@ -350,14 +350,14 @@
     imageLink.setAttribute("aria-label", `Open full-size figure: ${figure.caption || projectTitle}`);
 
     const image = document.createElement("img");
-    image.src = figure.src;
     image.alt = figure.alt || "";
     if (figure.width && figure.height) {
       image.width = figure.width;
       image.height = figure.height;
     }
-    image.loading = "lazy";
+    image.loading = figure.loading || "lazy";
     image.decoding = "async";
+    image.src = figure.src;
     imageLink.append(image);
     figureElement.append(imageLink);
     if (figure.caption) figureElement.append(el("figcaption", "", figure.caption));
