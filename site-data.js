@@ -205,7 +205,7 @@ window.SITE_DATA = {
     items: [
       {
         period: "2026 - Present",
-        status: "Ongoing work · Co-author · Manuscript and experiments in preparation",
+        status: "Ongoing work · Co-author · In preparation",
         title: "Diffusion-Assisted EKF Tracking for UAV-ISAC Beam Alignment",
         description: "A diffusion-assisted EKF combines historical UAV states with innovation-aware DDIM refinement to reduce nonlinear tracking drift, providing reliable state estimates that improve downstream beam alignment and beamforming.",
         scene: {
@@ -213,6 +213,13 @@ window.SITE_DATA = {
           url: "files/projects/diffusion-assisted-uav-isac-system.pdf",
           alt: "UAV-ISAC system model with a base station sensing mobile UAVs while serving communication users",
           caption: "UAV-ISAC system model",
+        },
+        method: {
+          src: "assets/projects/diffusion-assisted-ekf-framework.png",
+          alt: "Diffusion-assisted EKF framework: posterior trajectory history conditions DDIM motion sampling, followed by constraint fusion and an EKF measurement update",
+          caption: "Diffusion-assisted EKF framework",
+          width: 2172,
+          height: 724,
         },
         figures: [
           {

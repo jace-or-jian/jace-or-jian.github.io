@@ -343,6 +343,79 @@ body.theme-editorial::before { display: none; }
   }
 }
 
+/* Read the project in order: scene, full-width method, then paired results. */
+.theme-editorial .content-column .project-body.project-body-with-method {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+}
+.theme-editorial .project-body-with-method .project-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+  align-items: center;
+  gap: 28px;
+}
+.theme-editorial .project-body-with-method .project-intro { min-width: 0; }
+.theme-editorial .project-body-with-method .project-meta { margin-bottom: 12px; }
+.theme-editorial .content-column .project-body-with-method .project-figure {
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+.theme-editorial .content-column .project-body-with-method .project-figure a {
+  height: auto;
+  min-height: 0;
+  padding: 12px;
+  aspect-ratio: 16 / 10;
+}
+.theme-editorial .content-column .project-body-with-method .project-figure img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.theme-editorial .content-column .project-body-with-method .project-scene a {
+  aspect-ratio: auto;
+}
+.theme-editorial .content-column .project-body-with-method .project-scene img {
+  height: auto;
+  max-height: 250px;
+}
+.theme-editorial .content-column .project-body-with-method .project-method a {
+  aspect-ratio: auto;
+  padding: 18px;
+}
+.theme-editorial .content-column .project-body-with-method .project-method img { height: auto; }
+.theme-editorial .content-column .project-body-with-method > .project-figures {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+.theme-editorial .content-column .project-body-with-method .project-figure figcaption {
+  min-height: 40px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 700px) {
+  .theme-editorial .project-body-with-method .project-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .theme-editorial .content-column .project-body-with-method .project-scene {
+    max-width: 440px;
+    justify-self: center;
+  }
+  .theme-editorial .content-column .project-body-with-method > .project-figures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .theme-editorial .content-column .project-body-with-method .project-method a { padding: 8px; }
+}
+
 /* The stacked Tx/Rx maps need their natural portrait proportions. */
 .theme-editorial .content-column .publication-highlights .highlight-featured:has(img[src*="wcl-transmit-receive-beampatterns"]) {
   width: 100%;

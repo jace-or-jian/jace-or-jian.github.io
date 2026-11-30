@@ -352,6 +352,10 @@
     const image = document.createElement("img");
     image.src = figure.src;
     image.alt = figure.alt || "";
+    if (figure.width && figure.height) {
+      image.width = figure.width;
+      image.height = figure.height;
+    }
     image.loading = "lazy";
     image.decoding = "async";
     imageLink.append(image);
@@ -374,9 +378,24 @@
       intro.append(el("h3", "", item.title));
       if (item.description) intro.append(el("p", "project-description", item.description));
       if (item.scene) {
-        intro.append(renderProjectFigure(item.scene, item.title));
         body.classList.add("project-body-with-scene");
-        body.append(intro);
+        if (item.method) {
+          const overview = el("div", "project-overview");
+          const scene = renderProjectFigure(item.scene, item.title);
+          scene.classList.add("project-scene");
+          overview.append(intro, scene);
+          body.append(overview);
+        } else {
+          intro.append(renderProjectFigure(item.scene, item.title));
+          body.append(intro);
+        }
+      }
+
+      if (item.method) {
+        body.classList.add("project-body-with-method");
+        const method = renderProjectFigure(item.method, item.title);
+        method.classList.add("project-method");
+        body.append(method);
       }
 
       if (item.figures?.length) {
