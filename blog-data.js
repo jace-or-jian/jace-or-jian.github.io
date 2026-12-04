@@ -1060,6 +1060,14 @@ window.BLOG_POSTS = [
         "text": "Wireless coverage can progress from broad omnidirectional coverage to sector coverage, and then to directional beams whose pointing directions can be adjusted dynamically."
       },
       {
+        "type": "figure",
+        "src": "assets/notes/cellular-tower-panel-antennas.png",
+        "alt": "Rectangular antenna panels mounted in different directions around the top of a cellular tower.",
+        "width": 428,
+        "height": 284,
+        "maxWidth": 430
+      },
+      {
         "type": "p",
         "text": "Each step gives the system greater control over the directions in which electromagnetic energy propagates."
       },
@@ -3490,6 +3498,14 @@ window.BLOG_POSTS = [
         "text": "In communication, we estimate the channel H and use it to recover the unknown data X from the received signal. In sensing, the transmitted signal is usually a known reference, and we analyze the received echoes to infer the surrounding environment. The delays, angles, and Doppler shifts in those echoes provide information about targets."
       },
       {
+        "type": "figure",
+        "src": "assets/notes/isac-integration-levels.png",
+        "alt": "Five levels of ISAC integration, from reusing sites, spectrum, and infrastructure to sharing waveforms and time-frequency resources.",
+        "width": 1276,
+        "height": 438,
+        "maxWidth": 720
+      },
+      {
         "type": "p",
         "text": "The same data-bearing waveform can therefore serve both communication and sensing. A communication receiver initially treats the transmitted data as unknown, while a sensing processor with access to the transmitted symbols can use them as a reference for analyzing propagation echoes. In other words, a waveform does not necessarily have to be designed exclusively for either communication or sensing."
       },
@@ -3521,6 +3537,14 @@ window.BLOG_POSTS = [
       {
         "type": "p",
         "text": "OFDM, by contrast, carries data through symbols distributed across multiple subcarriers. Its actual transmitted waveform is relatively random because it depends on those data symbols. As long as the receiver has access to the transmitted symbols, however, the actual OFDM waveform can also serve as a sensing reference."
+      },
+      {
+        "type": "figure",
+        "src": "assets/notes/isac-ofdm-resource-grid.png",
+        "alt": "Time-frequency resource grid for the first transmit antenna, showing a preamble, data, pilots, and empty resource elements across two OFDM frames.",
+        "width": 289,
+        "height": 208,
+        "maxWidth": 430
       },
       {
         "type": "p",
@@ -3751,6 +3775,14 @@ window.BLOG_POSTS = [
       {
         "type": "p",
         "text": "Each propagation path is described by a complex gain αℓ and a propagation delay τℓ."
+      },
+      {
+        "type": "figure",
+        "src": "assets/notes/isac-communication-and-sensing-clusters.png",
+        "alt": "Communication and sensing paths between a base station, user equipment, and three scattering clusters. One cluster contributes to both kinds of paths.",
+        "width": 799,
+        "height": 506,
+        "maxWidth": 640
       },
       {
         "type": "p",
