@@ -1063,6 +1063,7 @@ window.BLOG_POSTS = [
         "type": "figure",
         "src": "assets/notes/cellular-tower-panel-antennas.png",
         "alt": "Rectangular antenna panels mounted in different directions around the top of a cellular tower.",
+        "caption": "Panel antennas facing different directions illustrate how a base station can cover multiple sectors.",
         "width": 428,
         "height": 284,
         "maxWidth": 430
@@ -3501,6 +3502,7 @@ window.BLOG_POSTS = [
         "type": "figure",
         "src": "assets/notes/isac-integration-levels.png",
         "alt": "Five levels of ISAC integration, from reusing sites, spectrum, and infrastructure to sharing waveforms and time-frequency resources.",
+        "caption": "ISAC ranges from sharing sites to sharing time–frequency resources.",
         "width": 1276,
         "height": 438,
         "maxWidth": 720
@@ -3542,6 +3544,7 @@ window.BLOG_POSTS = [
         "type": "figure",
         "src": "assets/notes/isac-ofdm-resource-grid.png",
         "alt": "Time-frequency resource grid for the first transmit antenna, showing a preamble, data, pilots, and empty resource elements across two OFDM frames.",
+        "caption": "In this OFDM frame, subframe A carries data, and subframe B adds pilots used for both channel equalization and sensing.",
         "width": 289,
         "height": 208,
         "maxWidth": 430
@@ -3780,6 +3783,7 @@ window.BLOG_POSTS = [
         "type": "figure",
         "src": "assets/notes/isac-communication-and-sensing-clusters.png",
         "alt": "Communication and sensing paths between a base station, user equipment, and three scattering clusters. One cluster contributes to both kinds of paths.",
+        "caption": "A shared scattering cluster contributes propagation paths to both the communication and sensing channels.",
         "width": 799,
         "height": 506,
         "maxWidth": 640
