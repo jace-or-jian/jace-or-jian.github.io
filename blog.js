@@ -19,7 +19,52 @@
       });
     } else element.textContent = typeof content === "string" ? content : content.text;
   };
+
+  // The URL hash identifies the post. Jump between its sections without
+  // changing the hash or triggering the post renderer again.
+  let disposeOutline;
+  const addOutline = (body) => {
+    const headings = [...body.querySelectorAll("h2")];
+    if (headings.length < 2) return;
+    const nav = node("nav", "blog-outline");
+    nav.setAttribute("aria-label", "On this page");
+    nav.append(node("p", "", "On this page"));
+    const buttons = headings.map(heading => {
+      const button = node("button", "", heading.textContent);
+      button.type = "button";
+      heading.tabIndex = -1;
+      button.addEventListener("click", () => {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start" });
+      });
+      nav.append(button);
+      return button;
+    });
+    // Keep the shortcuts ahead of the article in keyboard order.
+    body.parentElement.before(nav);
+
+    let active = -1;
+    const update = () => {
+      if (!nav.offsetWidth) return;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const next = atEnd ? headings.length - 1 : headings.findLastIndex(h => h.getBoundingClientRect().top <= 120);
+      if (active === next) return;
+      buttons[active]?.removeAttribute("aria-current");
+      buttons[next]?.setAttribute("aria-current", "location");
+      active = next;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    disposeOutline = () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  };
+
   const render = (focus = false) => {
+    disposeOutline?.();
+    disposeOutline = undefined;
     root.replaceChildren();
     let slug;
     try { slug = decodeURIComponent(location.hash.slice(1)); } catch { slug = "invalid"; }
@@ -129,6 +174,7 @@
         });
         article.append(body, link("← Back to all notes", "blog.html", "blog-back"));
         root.append(article);
+        addOutline(body);
       }
     }
     document.title = `${title} · ${window.SITE_DATA.profile.name}`;

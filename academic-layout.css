@@ -25,7 +25,8 @@ body.theme-editorial {
   --accent: var(--palette-accent);
   --accent-dark: #002d6b;
   --accent-soft: rgb(0 64 152 / 6%);
-  --page-width: 1120px;
+  --page-width: 1000px;
+  --book: Georgia, "Times New Roman", serif;
   --sidebar-width: 190px;
   --line: #e7ebf0;
   --line-strong: #dbe2eb;
@@ -49,12 +50,12 @@ body.theme-editorial::before { display: none; }
 }
 
 .theme-editorial .nav-links { justify-content: flex-end; gap: 30px; }
-.theme-editorial .nav-home { font-size: 17px; letter-spacing: -.02em; }
+.theme-editorial .nav-home { font: 400 22px/1.2 var(--book); letter-spacing: -.035em; }
 .theme-editorial .nav-link {
   padding: 18px 0;
   color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   letter-spacing: 0;
 }
 .theme-editorial .nav-link.is-active { color: var(--link); }
@@ -68,13 +69,9 @@ body.theme-editorial::before { display: none; }
 
 /* The home page keeps a wide canvas for figures and a shorter line for prose. */
 body.theme-editorial[data-page="home"] {
-  --page-width: 1000px;
   --ink: #24282d;
   --heading: var(--ink);
-  --book: Georgia, "Times New Roman", serif;
 }
-.theme-editorial[data-page="home"] .nav-home { font: 400 22px/1.2 var(--book); letter-spacing: -.035em; }
-.theme-editorial[data-page="home"] .nav-link { font-size: 15px; font-weight: 500; }
 
 .theme-editorial .profile-intro {
   display: grid;
