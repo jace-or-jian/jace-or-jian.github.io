@@ -96,7 +96,7 @@
   text-decoration: none;
 }
 
-.blog-post-link::after { content: "↗" / ""; }
+.blog-post-link::after { content: "→" / ""; }
 .blog-post-link::after,
 .theme-editorial .homepage-notes a span {
   flex: none;
@@ -111,8 +111,43 @@
   text-underline-offset: .2em;
 }
 
-/* Longer notes use the same outer edges as the homepage on wide screens. */
-.blog-outline { display: none; }
+/* A single outline, folded below the title on smaller screens. */
+.blog-contents {
+  max-width: var(--reading-width);
+  margin: -5px auto 22px;
+  border-block: 1px solid var(--line-strong);
+}
+.blog-contents summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  color: var(--link);
+  font: 500 14px/1.5 var(--sans);
+  list-style: none;
+  cursor: pointer;
+}
+.blog-contents summary::-webkit-details-marker { display: none; }
+.blog-contents summary::after { content: "+" / ""; font: 20px/1 var(--sans); }
+.blog-contents[open] summary::after { content: "−" / ""; }
+.blog-contents .blog-outline { padding-bottom: 10px; }
+.blog-contents .blog-outline p { display: none; }
+.blog-outline button {
+  display: block;
+  width: 100%;
+  padding: 11px 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: 400 14px/1.5 var(--sans);
+  text-align: left;
+  text-wrap: pretty;
+  cursor: pointer;
+}
+.blog-outline button:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.blog-outline button:focus-visible,
+.blog-contents summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
 @media (min-width: 1024px) {
   .theme-editorial[data-page="blog"] .page-shell:has(.blog-outline) {
     --reading-width: 100%;
@@ -142,25 +177,15 @@
     color: var(--note-ink);
   }
   .blog-outline button {
-    display: block;
-    width: 100%;
     padding: 8px 4px 8px 16px;
-    background: none;
-    border: 0;
     border-left: 1px solid var(--line-strong);
-    color: var(--muted);
     font: inherit;
-    text-align: left;
-    text-wrap: pretty;
-    cursor: pointer;
   }
   .blog-outline button[aria-current] {
     color: var(--link);
     border-left-color: currentColor;
     box-shadow: inset 1px 0 currentColor;
   }
-  .blog-outline button:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-  .blog-outline button:focus-visible { outline-offset: -2px; }
 }
 
 /* Article typography */
@@ -253,12 +278,17 @@
   text-wrap: pretty;
 }
 
-.note-figure:has(+ .note-source) { margin-bottom: 12px; }
-.blog-prose .note-source {
-  margin-block: 0 32px;
-  font: 13px/1.55 var(--sans);
+.note-source {
+  display: block;
+  color: var(--muted);
+  font: 400 13px/1.55 var(--sans);
 }
-.blog-prose .note-source:has(+ .note-source) { margin-bottom: 8px; }
+.note-figure figcaption .note-source { margin-top: 6px; }
+.note-figure figcaption .note-source:first-child { margin-top: 0; }
+.note-figure figcaption .note-source + .note-source { margin-top: 2px; }
+.note-source a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.note-source a::after { content: " ↗" / ""; color: var(--link); }
+.note-source a:is(:hover, :focus-visible) { color: var(--link); text-decoration-color: currentColor; }
 
 .blog-image-credits {
   margin-block: 0 14px;

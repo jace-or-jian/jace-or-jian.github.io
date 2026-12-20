@@ -169,7 +169,7 @@
       return line;
     };
 
-    data.publications.items.forEach((item) => {
+    data.publications.items.forEach((item, index) => {
       const article = el("article", `publication${item.featured ? " publication-featured" : ""}`);
       const meta = el("div", "publication-meta");
       meta.append(el("span", "publication-year", item.year), el("span", "publication-venue", item.venue));
@@ -215,14 +215,6 @@
       }
       if (item.supplementaryNote) body.append(el("p", "publication-supplementary", item.supplementaryNote));
       if (item.manuscriptNote) body.append(el("p", "publication-manuscript-note", item.manuscriptNote));
-      if (item.abstract) {
-        const abstractDetails = el("details", "publication-abstract");
-        abstractDetails.append(
-          el("summary", "publication-abstract-toggle", "Abstract"),
-          el("p", "publication-abstract-copy", item.abstract),
-        );
-        body.append(abstractDetails);
-      }
       if (item.figures?.length) {
         const gallery = el(
           "div",
@@ -248,9 +240,25 @@
         });
         body.append(gallery);
       }
-      if (item.links?.length) {
+      article.append(meta, body);
+      if (item.abstract || item.links?.length) {
         const links = el("div", "publication-links");
-        item.links.forEach((link) => links.append(externalLink(`${link.label} ↗`, link.url)));
+        if (item.abstract) {
+          const toggle = el("button", "publication-abstract-toggle", "Abstract");
+          const copy = el("p", "publication-abstract-copy", item.abstract);
+          copy.id = `abstract-${index + 1}`;
+          copy.hidden = true;
+          toggle.type = "button";
+          toggle.setAttribute("aria-controls", copy.id);
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.addEventListener("click", () => {
+            copy.hidden = !copy.hidden;
+            toggle.setAttribute("aria-expanded", String(!copy.hidden));
+          });
+          links.append(toggle);
+          article.append(copy);
+        }
+        item.links?.forEach((link) => links.append(externalLink(`${link.label} ↗`, link.url)));
         body.append(links);
       }
       if (item.highlights) {
@@ -323,7 +331,7 @@
         });
         panel.append(grid);
         details.append(summary, panel);
-        body.append(details);
+        article.append(details);
       }
       const extension = body.querySelector(":scope > .publication-extension");
       const scene = body.querySelector(":scope > .publication-figures");
@@ -333,7 +341,6 @@
         media.append(scene, extension);
         body.classList.add("publication-body-with-extension");
       }
-      article.append(meta, body);
       list.append(article);
     });
     section.append(list);
@@ -502,7 +509,7 @@
           const item = el("li");
           const link = externalLink(post.title, `blog.html#${encodeURIComponent(post.slug)}`);
           link.lang = post.lang || "en";
-          const arrow = el("span", "", "↗");
+          const arrow = el("span", "", "→");
           arrow.setAttribute("aria-hidden", "true");
           link.append(arrow);
           item.append(link);

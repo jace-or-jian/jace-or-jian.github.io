@@ -29,23 +29,42 @@
     const nav = node("nav", "blog-outline");
     nav.setAttribute("aria-label", "On this page");
     nav.append(node("p", "", "On this page"));
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const disclosure = node("details", "blog-contents");
+    disclosure.append(node("summary", "", "On this page"));
     const buttons = headings.map(heading => {
       const button = node("button", "", heading.textContent);
       button.type = "button";
       heading.tabIndex = -1;
       button.addEventListener("click", () => {
+        disclosure.open = false;
         heading.focus({ preventScroll: true });
         heading.scrollIntoView({ block: "start" });
       });
       nav.append(button);
       return button;
     });
-    // Keep the shortcuts ahead of the article in keyboard order.
-    body.parentElement.before(nav);
+    // Move the same links under the title when there is no room for a sidebar.
+    const placeOutline = () => {
+      if (!wide.matches) {
+        disclosure.append(nav);
+        body.before(disclosure);
+      } else {
+        body.parentElement.before(nav);
+        disclosure.remove();
+        disclosure.open = false;
+      }
+    };
+    placeOutline();
+    wide.addEventListener("change", placeOutline);
 
     let active = -1;
     const update = () => {
-      if (!nav.offsetWidth) return;
+      if (!wide.matches) {
+        buttons[active]?.removeAttribute("aria-current");
+        active = -1;
+        return;
+      }
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       const next = atEnd ? headings.length - 1 : headings.findLastIndex(h => h.getBoundingClientRect().top <= 120);
       if (active === next) return;
@@ -57,6 +76,7 @@
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     disposeOutline = () => {
+      wide.removeEventListener("change", placeOutline);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -132,8 +152,17 @@
             body.append(figure); return;
           }
           if (block.type === "source") {
-            const p = node("p", "note-source");
-            p.append(link(block.label, block.url)); body.append(p); return;
+            // Keep the full attribution and license with their own figure.
+            const previous = body.lastElementChild;
+            let container = body;
+            if (previous?.matches("figure")) {
+              if (!previous.querySelector("figcaption")) previous.append(node("figcaption"));
+              container = previous.querySelector("figcaption");
+            }
+            const source = node("span", "note-source");
+            source.append(link(block.label, block.url));
+            container.append(source);
+            return;
           }
           if (block.type === "table") {
             const table = node("table", "note-table");
