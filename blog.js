@@ -20,6 +20,46 @@
     } else element.textContent = typeof content === "string" ? content : content.text;
   };
 
+  // Sentence starts for small-screen paragraph breaks. Keep the authored text,
+  // emphasis and desktop paragraphs intact, including across viewport changes.
+  const phoneBreaks = {
+    "from-mmwave-to-thz": [
+      "Over short links, such as", "The demand for spatial reuse",
+      "Meanwhile, molecular absorption", "Continuous coverage therefore",
+      "The system must therefore answer", "Beam design then extends",
+      "Ultra-wideband transmission adds", "Millimeter-wave technology found",
+      "Reconfigurable intelligent surfaces (RIS) explore",
+      "Cell-Free architectures distribute", "Whether either approach reduces",
+      "If millimeter-wave development"
+    ],
+    "thz-bandwidth-and-beam-alignment": [
+      "However, wider spectrum", "Inter-satellite communication is"
+    ],
+    "deep-learning-reinforcement-learning-and-optimization": [
+      "During online deployment,", "Differences between a simulation",
+      "Physical equations can be used", "In (b), deep unfolding",
+      "These approaches show that", "For example, when designing a receiver",
+      "Throughput, latency, and energy"
+    ],
+    "isac-the-same-wave-different-unknowns": [
+      "There is also an opportunity:", "Even if a device stays",
+      "Suitable spacing may therefore"
+    ]
+  };
+  const phone = window.matchMedia("(max-width: 560px)");
+  const markPhoneBreaks = (paragraph, starts) => {
+    const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const text of texts) {
+      // Split from the end so earlier offsets stay valid.
+      const offsets = starts.map(start => text.data.indexOf(start)).filter(i => i >= 0);
+      for (const offset of offsets.sort((a, b) => b - a)) {
+        text.splitText(offset).before(node("span", "phone-break"));
+      }
+    }
+  };
+
   // The URL hash identifies the post. Jump between its sections without
   // changing the hash or triggering the post renderer again.
   let disposeOutline;
@@ -81,6 +121,21 @@
       window.removeEventListener("resize", update);
     };
   };
+
+  // Do not split desktop text nodes. Remove the markers on rotation without
+  // rebuilding the article or losing its scroll position and outline state.
+  let currentBreaks;
+  const updateParagraphs = () => {
+    const body = root.querySelector(".blog-prose");
+    if (!body || !currentBreaks) return;
+    if (phone.matches) {
+      body.querySelectorAll(":scope > p").forEach(p => markPhoneBreaks(p, currentBreaks));
+    } else {
+      body.querySelectorAll(".phone-break").forEach(marker => marker.remove());
+      body.normalize();
+    }
+  };
+  phone.addEventListener("change", updateParagraphs);
 
   const render = (focus = false) => {
     disposeOutline?.();
@@ -203,6 +258,8 @@
         });
         article.append(body, link("← Back to all notes", "blog.html", "blog-back"));
         root.append(article);
+        currentBreaks = phoneBreaks[post.slug];
+        if (phone.matches) updateParagraphs();
         addOutline(body);
       }
     }

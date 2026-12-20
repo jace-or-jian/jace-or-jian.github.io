@@ -190,6 +190,7 @@
 
 /* Article typography */
 .blog-prose { margin-bottom: 44px; }
+.blog-prose .phone-break { display: none; }
 .blog-prose p,
 .blog-prose ul,
 .blog-prose ol {
@@ -299,8 +300,16 @@
 
 @media (max-width: 560px) {
   .blog-content { padding-bottom: 36px; }
-  .blog-content > .blog-back { margin-bottom: 20px; }
-  .theme-editorial .blog-post-link, .theme-editorial .homepage-notes a { font-size: 18px; gap: 12px; }
+  .theme-editorial[data-page="blog"] .page-shell { margin-top: 14px; }
+  .blog-content > .blog-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 6px; }
+  .blog-article .blog-title { font-size: clamp(25px, 6.8vw, 28px); line-height: 1.2; }
+  .blog-contents { margin-block: -3px 18px; }
+  .blog-prose h2 { font-size: 22px; margin-block: 1.55em .58em; }
+  .blog-prose h3 { font-size: 20px; }
+  .blog-prose > :first-child { margin-top: 0; }
+  .blog-prose .phone-break { display: block; height: .92em; }
+  .theme-editorial .blog-post-link,
+  .theme-editorial .homepage-notes a { font-size: 17px; text-wrap: balance; padding: 11px 0; gap: 12px; }
   .note-equation { font-size: 1.08em; word-spacing: normal; }
   .note-table { font-size: clamp(14px, 4.2vw, 15px); }
   .note-table th, .note-table td { padding-inline: .3em; }

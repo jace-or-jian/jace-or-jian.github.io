@@ -4,6 +4,7 @@
   const data = window.SITE_DATA;
   if (!data) return;
   const isBlog = document.body.dataset.page === "blog";
+  const mobile = window.matchMedia("(max-width: 820px)");
 
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -71,7 +72,7 @@
 
   const renderNavigation = () => {
     const desktop = document.getElementById("desktop-navigation");
-    const mobile = document.getElementById("mobile-navigation");
+    const mobileNav = document.getElementById("mobile-navigation");
     const navigation = data.navigation.flatMap(item => {
       if (["publications", "projects", "awards"].includes(item.id)) return [];
       if (item.id === "research") return [item, { id: "experience", label: "Research Experience" }, { id: "notes", label: "Notes" }];
@@ -81,7 +82,7 @@
       const sectionData = ["about", "experience", "notes"].includes(item.id) ? { show: true } : data[item.id];
       if (sectionData && sectionData.show !== false) {
         const href = item.id === "notes" ? "blog.html" : `${isBlog ? "index.html" : ""}#${item.id}`;
-        [desktop, mobile].forEach((container) => {
+        [desktop, mobileNav].forEach((container) => {
           const link = externalLink(item.label, href, "nav-link");
           link.dataset.target = item.id;
           if (item.id === "notes" && isBlog) {
@@ -343,6 +344,25 @@
       }
       list.append(article);
     });
+    // Move the existing controls, preserving focus order and each paper's open state.
+    const placePaperLinks = () => {
+      for (const article of list.children) {
+        const body = article.querySelector(".publication-body");
+        const links = body.querySelector(".publication-links");
+        if (!links) continue;
+        const abstract = article.querySelector(".publication-abstract-copy");
+        const media = body.querySelector(".publication-media-pair, .publication-figures");
+        if (mobile.matches && media) {
+          media.before(links);
+          if (abstract) links.after(abstract);
+        } else {
+          body.append(links);
+          if (abstract) body.after(abstract);
+        }
+      }
+    };
+    if (mobile.matches) placePaperLinks();
+    mobile.addEventListener("change", placePaperLinks);
     section.append(list);
     if (data.publications.note) section.append(el("p", "section-note", data.publications.note));
     root.append(section);
@@ -515,6 +535,10 @@
           item.append(link);
           return item;
         }));
+        // Loading the notes expands the list immediately above the News anchor.
+        if (mobile.matches && location.hash === "#news") {
+          document.getElementById("news")?.scrollIntoView({ block: "start" });
+        }
       }, { once: true });
       document.head.append(postsScript);
     }, { rootMargin: "200px" });
@@ -540,7 +564,81 @@
     revealAnchor();
   };
 
+  // Mobile image links open the original in place. Keep links to papers and
+  // PDFs, modified clicks, and the desktop hover/keyboard behavior intact.
+  const addFigureViewer = () => {
+    if (!window.HTMLDialogElement) return;
+    const selector = ".publication-figure a, .publication-insight-chart a, .publication-extension-preview, .project-figure a, .note-figure-link";
+    let viewer;
+
+    const show = link => {
+      const dialog = el("dialog", "figure-viewer");
+      dialog.setAttribute("aria-label", "Figure preview");
+      const bar = el("div", "figure-toolbar");
+      const back = el("button", "", "← Back");
+      const zoom = el("button", "", "Zoom in");
+      const original = externalLink("Original ↗", link.href);
+      original.target = "_blank";
+      original.rel = "noopener noreferrer";
+      const pane = el("div", "figure-pane");
+      const image = el("img");
+      image.alt = link.querySelector("img").alt;
+      image.src = link.href;
+      pane.append(image);
+      bar.append(back, zoom, original);
+      dialog.append(bar, pane);
+      document.body.append(dialog);
+      viewer = dialog;
+      const toggleZoom = () => {
+        if (!image.naturalWidth) return;
+        const enlarged = pane.classList.toggle("is-zoomed");
+        const fitWidth = Math.min(pane.clientWidth, pane.clientHeight * image.naturalWidth / image.naturalHeight);
+        image.style.width = enlarged ? fitWidth * 2.5 + "px" : "";
+        zoom.textContent = enlarged ? "Fit image" : "Zoom in";
+        pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
+        pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2;
+      };
+      image.addEventListener("click", toggleZoom);
+      zoom.addEventListener("click", toggleZoom);
+      const dismiss = () => {
+        if (history.state?.figureUrl) history.back();
+        else dialog.close();
+      };
+      back.addEventListener("click", dismiss);
+      dialog.addEventListener("cancel", event => {
+        event.preventDefault();
+        dismiss();
+      });
+      dialog.addEventListener("close", () => {
+        dialog.remove();
+        if (viewer === dialog) viewer = undefined;
+      });
+      dialog.showModal();
+    };
+
+    document.addEventListener("click", event => {
+      if (!mobile.matches || event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const link = event.target.closest(selector);
+      if (!link || !/\.(png|jpe?g|gif|webp|svg)$/i.test(link.pathname)) return;
+      event.preventDefault();
+      // Keep the article hash and the reading position when using browser Back.
+      history.pushState({ figureUrl: link.href }, "");
+      show(link);
+    });
+    mobile.addEventListener("change", () => {
+      if (!mobile.matches && viewer?.open) viewer.close();
+    });
+    window.addEventListener("popstate", event => {
+      if (viewer?.open) viewer.close();
+      if (mobile.matches && event.state?.figureUrl) {
+        const link = [...document.querySelectorAll(selector)].find(a => a.href === event.state.figureUrl);
+        if (link) show(link);
+      }
+    });
+  };
+
   const addInteractions = () => {
+    addFigureViewer();
     const copyWithSelection = (value) => {
       const textArea = document.createElement("textarea");
       textArea.value = value;
@@ -587,22 +685,28 @@
 
     const button = document.querySelector(".menu-button");
     const nav = document.querySelector(".mobile-nav");
-    button.addEventListener("click", () => {
-      const isOpen = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", String(!isOpen));
-      button.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-      nav.classList.toggle("is-open", !isOpen);
-      document.body.classList.toggle("menu-open", !isOpen);
+    const setMenu = open => {
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
+    };
+    const menuOpen = () => nav.classList.contains("is-open");
+    button.addEventListener("click", () => setMenu(!menuOpen()));
+    document.addEventListener("click", event => {
+      if (!menuOpen() || button.contains(event.target)) return;
+      if (!nav.contains(event.target) || event.target.closest("a")) setMenu(false);
     });
-
-    nav.addEventListener("click", (event) => {
-      if (event.target.matches("a")) {
-        button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Open navigation");
-        nav.classList.remove("is-open");
-        document.body.classList.remove("menu-open");
+    document.addEventListener("keydown", event => {
+      if (menuOpen() && event.key === "Escape") {
+        setMenu(false);
+        button.focus();
       }
     });
+    document.addEventListener("focusin", event => {
+      if (menuOpen() && !nav.contains(event.target) && event.target !== button) setMenu(false);
+    });
+    mobile.addEventListener("change", () => setMenu(false));
 
     const links = document.querySelectorAll(".nav-link");
     if (!isBlog) {
@@ -615,6 +719,10 @@
         sections.forEach((section) => {
           if (section.getBoundingClientRect().top <= readingLine) current = section;
         });
+        // The short News section may reach the bottom before it reaches the reading line.
+        if (mobile.matches && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+          current = sections.at(-1);
+        }
         links.forEach((link) => {
           const active = link.dataset.target === current?.id;
           link.classList.toggle("is-active", active);
