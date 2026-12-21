@@ -22,7 +22,7 @@ window.SITE_DATA = {
   },
 
   about: {
-    heading: "Hi, and welcome! I’m Jiajie Jian — glad you’re here.",
+    heading: "Hi, and welcome! Glad you’re here.",
     paragraphs: [
       "I’m currently pursuing a master’s degree at Chongqing University, after earning my B.Eng. from Sichuan Normal University in 2024.",
       "A little about my work: I develop algorithms and system designs for next-generation wireless systems, drawing on signal processing, optimization, and machine learning. My current research focuses on integrated sensing and communication (ISAC) and physical-layer security in dynamic wireless environments.",

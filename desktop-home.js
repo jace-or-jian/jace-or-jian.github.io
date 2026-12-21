@@ -1,42 +1,20 @@
-// Reuse each paper's original panels, links and figures on both layouts.
+// Both layouts share the same content, controls and open panels across rotation.
 (() => {
-  const desktop = window.matchMedia("(min-width: 821px)");
   const papers = document.querySelectorAll("#publications .publication");
+  const phone = window.matchMedia("(max-width: 620px)");
+  const mobile = window.matchMedia("(max-width: 820px)");
   const research = document.querySelector("#research");
   const interests = document.querySelector("#research-strip");
-  const name = document.getElementById("profile-name");
-  const profile = name.parentElement;
-  const bio = document.querySelector("#about .hero");
-  const greeting = document.getElementById("hero-heading");
-  const mobileGreeting = greeting.textContent;
+  if (research && interests) research.prepend(interests);
+  document.querySelector("#about .hero").prepend(document.getElementById("profile-name"));
 
-  // Use the same heading next to the portrait on desktop and in the phone profile.
-  function setProfileLayout() {
-    if (desktop.matches) {
-      bio.prepend(name);
-      greeting.textContent = "Hi, and welcome! Glad you’re here.";
-    } else if (name.parentElement === bio) {
-      profile.append(name);
-      greeting.textContent = mobileGreeting;
-    }
-  }
-
-  // Older entries can have only a full author list. Shorten first-author lines on desktop.
+  // Entries without a short byline may still have a full first-author list.
   for (const paper of papers) {
     const author = paper.querySelector(".publication-author-self");
     const coauthors = author?.nextSibling;
-    if (author?.previousSibling?.textContent || !coauthors?.nodeValue?.startsWith(", ")) continue;
-    const full = coauthors.nodeValue;
-    const update = () => { coauthors.nodeValue = desktop.matches ? " et al." : full; };
-    update();
-    desktop.addEventListener("change", update);
-  }
-
-  // Keep the keywords at the Research anchor on desktop and in About on mobile.
-  function setResearchLayout() {
-    if (!research || !interests) return;
-    if (desktop.matches) research.prepend(interests);
-    else if (interests.parentElement === research) document.querySelector("#about").append(interests);
+    if (!author?.previousSibling?.textContent && coauthors?.nodeValue?.startsWith(", ")) {
+      coauthors.nodeValue = " et al.";
+    }
   }
 
   function addControls(paper, index) {
@@ -78,29 +56,31 @@
         button.setAttribute("aria-expanded", String(!extension.hidden));
       };
     }
+    // Put the DOI beside the year when the controls wrap to a second line.
+    const doi = links.querySelector('a[href^="https://doi.org/"]');
+    if (doi) {
+      const citation = paper.querySelector(".publication-meta");
+      const placeDoi = () => (phone.matches ? citation : links).append(doi);
+      placeDoi();
+      phone.addEventListener("change", placeDoi);
+    }
+
+    // On small screens a long abstract would push the newly opened results off screen.
+    links.addEventListener("click", event => {
+      const active = event.target.closest('button[aria-expanded="true"]');
+      if (!mobile.matches || !active) return;
+      for (const button of links.querySelectorAll('button[aria-expanded="true"]')) {
+        if (button === active) continue;
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
+        if (panel instanceof HTMLDetailsElement) panel.open = false;
+        else panel.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+      }
+    });
     paper.classList.add("inline-controls");
   }
 
-  function restoreMobile(paper) {
-    paper.classList.remove("inline-controls");
-    paper.querySelectorAll(".paper-toggle").forEach(button => button.remove());
-    const results = paper.querySelector(".publication-highlights");
-    if (results) {
-      results.ontoggle = null;
-      results.removeAttribute("id");
-    }
-    const extension = paper.querySelector(".publication-extension");
-    if (extension) {
-      extension.removeAttribute("id");
-      extension.hidden = false;
-      const media = paper.querySelector(".publication-media-pair");
-      if (media) media.append(extension);
-      else paper.querySelector(".publication-links").before(extension);
-    }
-  }
-
-  // Reuse the actual project figures and their original image, PDF and GIF links.
-  // Restore the same gallery order on a narrow screen without cloning any media.
+  // Move the original figures, preserving their image, PDF, and animation links.
   function projectLayout(body, index) {
     const intro = body.querySelector(".project-intro");
     const framework = body.querySelector(".project-method");
@@ -132,50 +112,25 @@
     addPanel("Framework", [framework]);
     addPanel("Results", figures.filter(figure => !demos.includes(figure)));
     addPanel("Demos", demos);
-    return () => {
-      if (desktop.matches) {
-        select(null);
-        intro.append(controls);
-        for (const { panel, items } of panels) {
-          panel.append(...items);
-          body.append(panel);
-        }
-        gallery.remove();
-        body.classList.add("project-compact");
-      } else if (controls.isConnected) {
-        body.classList.remove("project-compact");
-        gallery.append(...figures);
-        body.append(framework, gallery);
-        controls.remove();
-        panels.forEach(({ panel }) => panel.remove());
-      }
-    };
+    select(null);
+    intro.append(controls);
+    for (const { panel, items } of panels) {
+      panel.append(...items);
+      body.append(panel);
+    }
+    gallery.remove();
+    body.classList.add("project-compact");
   }
 
-  const projectLayouts = Array.from(
-    document.querySelectorAll("#projects .project-body-with-method:has(.project-figures)"),
-    projectLayout
-  );
+  papers.forEach(addControls);
+  document.querySelectorAll("#projects .project-body-with-method:has(.project-figures)").forEach(projectLayout);
+
   const notes = document.querySelector("#notes");
-  const allNotes = document.createElement("a");
-  allNotes.href = "blog.html";
-  allNotes.className = "all-notes";
-  allNotes.textContent = "All notes →";
-
-  function setCardLayout() {
-    projectLayouts.forEach(update => update());
-    if (desktop.matches) notes?.append(allNotes);
-    else allNotes.remove();
+  if (notes) {
+    const allNotes = document.createElement("a");
+    allNotes.href = "blog.html";
+    allNotes.className = "all-notes";
+    allNotes.textContent = "All notes →";
+    notes.append(allNotes);
   }
-
-  setProfileLayout();
-  setResearchLayout();
-  setCardLayout();
-  if (desktop.matches) papers.forEach(addControls);
-  desktop.addEventListener("change", () => {
-    setProfileLayout();
-    setResearchLayout();
-    setCardLayout();
-    papers.forEach(desktop.matches ? addControls : restoreMobile);
-  });
 })();

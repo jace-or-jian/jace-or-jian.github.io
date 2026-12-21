@@ -344,25 +344,6 @@
       }
       list.append(article);
     });
-    // Move the existing controls, preserving focus order and each paper's open state.
-    const placePaperLinks = () => {
-      for (const article of list.children) {
-        const body = article.querySelector(".publication-body");
-        const links = body.querySelector(".publication-links");
-        if (!links) continue;
-        const abstract = article.querySelector(".publication-abstract-copy");
-        const media = body.querySelector(".publication-media-pair, .publication-figures");
-        if (mobile.matches && media) {
-          media.before(links);
-          if (abstract) links.after(abstract);
-        } else {
-          body.append(links);
-          if (abstract) body.after(abstract);
-        }
-      }
-    };
-    if (mobile.matches) placePaperLinks();
-    mobile.addEventListener("change", placePaperLinks);
     section.append(list);
     if (data.publications.note) section.append(el("p", "section-note", data.publications.note));
     root.append(section);
