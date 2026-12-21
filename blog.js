@@ -137,86 +137,18 @@
   };
   phone.addEventListener("change", updateParagraphs);
 
-  // Keep the authored order available alongside the desktop topic index.
-  const desktop = window.matchMedia("(min-width: 821px)");
-  const topics = [
-    ["Wireless systems & channels", [
-      "from-mmwave-to-thz", "covert-communication-and-physical-layer-security",
-      "high-speed-train-doppler-and-cell-free", "multipath-doppler-and-coherence",
-    ]],
-    ["Beamforming & sensing", [
-      "wireless-layers-and-beamforming", "thz-bandwidth-and-beam-alignment",
-      "isac-the-same-wave-different-unknowns",
-    ]],
-    ["Learning & optimization", [
-      "understanding-deep-learning-data-to-features", "deep-learning-reinforcement-learning-and-optimization",
-      "optimization-starts-with-the-system",
-    ]],
-  ];
-  const folded = new Set();
-  let byTopic = true;
-
   const renderIndex = title => {
-    const heading = node("h1", "blog-title", title);
     const list = node("div", "blog-list");
-    const entry = post => {
+    for (const post of posts) {
       const item = node("article", "blog-card");
       item.lang = post.lang || "en";
-      const name = node("h2");
-      name.append(link(post.title, `#${encodeURIComponent(post.slug)}`, "blog-post-link"));
-      item.append(name);
-      return item;
-    };
-    if (!desktop.matches || !posts.length) {
-      list.append(...posts.map(entry));
-      if (!posts.length) list.append(node("p", "blog-intro", "No entries yet. Check back soon."));
-      root.append(heading, list);
-      return;
+      const heading = node("h2");
+      heading.append(link(post.title, "#" + encodeURIComponent(post.slug), "blog-post-link"));
+      item.append(heading);
+      list.append(item);
     }
-
-    const archive = node("section", "note-archive");
-    const header = node("div", "archive-header");
-    const changeView = node("button", "archive-switch");
-    changeView.type = "button";
-    list.id = "note-list";
-    changeView.setAttribute("aria-controls", list.id);
-    header.append(heading, changeView);
-    archive.append(header, list);
-    root.append(archive);
-
-    const draw = () => {
-      changeView.textContent = byTopic ? "List view" : "Group by topic";
-      list.replaceChildren();
-      if (!byTopic) {
-        list.append(...posts.map(entry));
-        return;
-      }
-      // Unclassified posts stay visible even before a topic is assigned.
-      const groups = new Map(topics.map(([name]) => [name, []]));
-      groups.set("Other notes", []);
-      for (const post of posts) {
-        const topic = topics.find(([, slugs]) => slugs.includes(post.slug));
-        groups.get(topic ? topic[0] : "Other notes").push(post);
-      }
-      for (const [name, group] of groups) {
-        if (!group.length) continue;
-        const details = node("details", "note-topic");
-        const summary = node("summary", "", name);
-        summary.append(node("span", "topic-count", String(group.length)));
-        details.open = !folded.has(name);
-        details.addEventListener("toggle", () => {
-          if (details.open) folded.delete(name);
-          else folded.add(name);
-        });
-        details.append(summary, ...group.map(entry));
-        list.append(details);
-      }
-    };
-    changeView.addEventListener("click", () => {
-      byTopic = !byTopic;
-      draw();
-    });
-    draw();
+    if (!posts.length) list.append(node("p", "blog-intro", "No entries yet. Check back soon."));
+    root.append(node("h1", "blog-title", title), list);
   };
 
   const render = (focus = false) => {
@@ -343,7 +275,6 @@
       root.scrollIntoView({ block: "start" });
     }
   };
-  desktop.addEventListener("change", () => { if (!location.hash) render(); });
   window.addEventListener("hashchange", () => render(true));
   render();
 })();

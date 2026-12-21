@@ -160,24 +160,10 @@
   allNotes.className = "all-notes";
   allNotes.textContent = "All notes →";
 
-  function updateNoteCount() {
-    const count = notes.querySelectorAll('.homepage-notes a[href^="blog.html#"]').length;
-    if (count) allNotes.textContent = "All " + count + " notes →";
-  }
-
-  // The homepage fetches its reading list only when Notes comes into view.
-  const noteObserver = new MutationObserver(updateNoteCount);
   function setCardLayout() {
     projectLayouts.forEach(update => update());
-    if (!notes) return;
-    if (desktop.matches) {
-      notes.append(allNotes);
-      updateNoteCount();
-      noteObserver.observe(notes.querySelector(".homepage-notes"), { childList: true });
-    } else {
-      noteObserver.disconnect();
-      allNotes.remove();
-    }
+    if (desktop.matches) notes?.append(allNotes);
+    else allNotes.remove();
   }
 
   document.querySelector('#desktop-navigation [href="#research"]')?.addEventListener("click", () => {
