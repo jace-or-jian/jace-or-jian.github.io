@@ -481,364 +481,586 @@ window.BLOG_POSTS = [
     ]
   },
   {
-    "slug": "thz-bandwidth-and-beam-alignment",
-    "title": "THz Propagation and Beam Alignment",
+    "slug": "covert-communication-and-physical-layer-security",
+    "title": "Covert Communication and Physical-Layer Security",
     "lang": "en",
     "published": true,
-    "summary": "How wide bandwidth, THz propagation, antenna arrays, and beam alignment connect to sensing-assisted link reliability.",
+    "summary": "My understanding of covert communication, the square-root law, uncertainty and covertness metrics, physical-layer security, and wiretap coding.",
     "blocks": [
       {
         "type": "p",
-        "text": "Terahertz (THz) communication has attracted widespread interest, largely because it offers extremely wide available bandwidths. Compared with conventional microwave and millimetre-wave communication, the THz band opens up new possibilities for higher data rates. However, wider spectrum does not make reliable communication links easy to establish. As the carrier frequency increases, propagation loss, blockage, atmospheric absorption, and beam alignment become more significant challenges."
+        "text": "In wireless communication, security can mean more than preventing others from reading the transmitted information. It can also mean preventing them from knowing that communication is taking place."
       },
       {
         "type": "p",
-        "text": "The central question in THz communication is therefore not only how to make use of greater bandwidth, but also how to establish and maintain reliable wireless connections in complex propagation environments. Starting with the appeal of bandwidth, I will discuss THz propagation, antenna arrays, and the connection between beam management and sensing."
-      },
-      {
-        "type": "h2",
-        "text": "1. Why Is THz Bandwidth So Attractive?"
+        "text": "These correspond to two different security goals: covert communication focuses on whether communication activity can be detected, while physical-layer security (PLS) focuses on whether the transmitted information can be learned by an eavesdropper."
       },
       {
         "type": "p",
-        "text": "One direct way to increase data rates is to increase the available bandwidth, without relying entirely on higher-order modulation to improve spectral efficiency."
-      },
-      {
-        "type": "p",
-        "text": "According to Shannon's channel capacity formula:"
-      },
-      {
-        "type": "equation",
-        "text": "C = B log₂(1 + SNR)"
-      },
-      {
-        "type": "p",
-        "text": "Here, B is the bandwidth and SNR is the signal-to-noise ratio. If the SNR remains constant, channel capacity increases linearly with bandwidth."
-      },
-      {
-        "type": "p",
-        "text": "In practical communication systems, however, the received power is usually limited. As bandwidth increases, so does the total thermal noise power collected by the receiver:"
-      },
-      {
-        "type": "equation",
-        "text": "SNR = Pᵣ / (N₀B)"
-      },
-      {
-        "type": "p",
-        "text": "Here, Pᵣ is the received power and N₀ is the noise power spectral density."
-      },
-      {
-        "type": "p",
-        "text": "This means that increasing bandwidth alone cannot make the data rate grow linearly without limit. Even so, wider spectrum still offers substantial room for higher data rates, especially as spectrum in conventional frequency bands becomes increasingly scarce."
-      },
-      {
-        "type": "p",
-        "text": "The value of bandwidth also extends beyond communication. For a monostatic radar system, range resolution is approximately:"
-      },
-      {
-        "type": "equation",
-        "text": "ΔR = c / (2B)"
-      },
-      {
-        "type": "p",
-        "text": "Here, c is the speed of light. For example, a bandwidth of 10 GHz provides a range resolution of about 1.5 cm. The greater the bandwidth, the easier it is to distinguish two targets that are very close together in range."
-      },
-      {
-        "type": "p",
-        "text": "Wideband THz systems therefore offer potential benefits for both high-speed data transmission and high-resolution sensing."
+        "text": "In these settings, Willie typically denotes an observer trying to detect communication activity, while Eve denotes an eavesdropper trying to learn the message. Both approaches use the physical properties of wireless channels to provide protection, but they address different questions."
       },
       {
         "type": "figure",
-        "src": "assets/notes/thz-link.svg?v=2",
-        "alt": "A flow diagram connecting wide bandwidth and short wavelength to their benefits, link constraints, and sensing-assisted control.",
-        "width": 900,
-        "height": 650
+        "src": "assets/notes/covert-vs-physical-layer-security-v2.png",
+        "alt": "Observation-focused comparison: Willie faces similar noise-only and signal-plus-noise observations with overlapping distributions; Eve observes a transmission but remains uncertain between message candidates, while Bob recovers the intended message.",
+        "width": 2352,
+        "height": 1268,
+        "maxWidth": 800,
+        "webpSrcset": "assets/notes/webp/covert-vs-physical-layer-security-v2-640.webp 640w, assets/notes/webp/covert-vs-physical-layer-security-v2-960.webp 960w, assets/notes/webp/covert-vs-physical-layer-security-v2-1600.webp 1600w"
       },
       {
         "type": "h2",
-        "text": "2. THz Propagation and Practical Challenges"
+        "text": "1. Covert Communication"
       },
       {
         "type": "p",
-        "text": "THz communication is particularly well suited to short-range applications that require high data rates, such as indoor wireless communication and densely deployed outdoor hotspots. Typical communication distances may range from a few metres to a few tens of metres, usually within 100 m. Inter-satellite communication is another application worth exploring: the main propagation path through space is free from atmospheric gas absorption, although any atmospheric propagation near a terminal still needs to be considered."
+        "text": "The central idea of covert communication is to make Alice's transmitted signal blend as closely as possible into the background noise that Willie already expects to receive."
       },
       {
         "type": "p",
-        "text": "To understand why THz links can be difficult to maintain, we first need to look at their propagation characteristics."
+        "text": "Willie needs to distinguish between two hypotheses:"
       },
       {
-        "type": "h3",
-        "text": "2.1 Short Wavelengths Make the Environment More Important"
-      },
-      {
-        "type": "p",
-        "text": "One defining feature of the THz band is its very short wavelength. Across roughly 0.1–10 THz, for example, the wavelength decreases from about 3 mm to 30 μm."
-      },
-      {
-        "type": "p",
-        "text": "As the wavelength becomes shorter, obstacles and surface structures in the surrounding environment have a more pronounced effect on signal propagation."
+        "type": "ul",
+        "items": [
+          "H₀: Alice is not transmitting.",
+          "H₁: Alice is transmitting."
+        ]
       },
       {
         "type": "p",
-        "text": "At lower microwave frequencies, diffraction can help electromagnetic waves bend around some obstacles. With a shorter wavelength, however, the same obstacle becomes electrically larger, and diffraction generally becomes weaker."
-      },
-      {
-        "type": "p",
-        "text": "A person or another object can therefore cause more severe blockage of a THz link. Compared with lower-frequency communication, THz communication relies more heavily on a clear line-of-sight (LoS) path. Once that direct path is blocked, the link may suffer substantial signal attenuation or even an interruption."
-      },
-      {
-        "type": "p",
-        "text": "The system therefore needs to do more than find an available propagation path. It also needs to consider whether other paths can maintain communication if the direct path fails."
-      },
-      {
-        "type": "h3",
-        "text": "2.2 Surface Roughness and Reflected Paths"
-      },
-      {
-        "type": "p",
-        "text": "Short wavelengths also make small features on ordinary surfaces more important."
-      },
-      {
-        "type": "p",
-        "text": "Consider a surface variation of 0.1 mm. At 3 GHz, the wavelength is about 10 cm, so this variation is only one-thousandth of a wavelength. At 300 GHz, the wavelength is about 1 mm, and the same variation is already one-tenth of a wavelength."
-      },
-      {
-        "type": "p",
-        "text": "The same surface can therefore exhibit very different electromagnetic behaviour at different frequencies. At THz frequencies, surface roughness can weaken specular reflection and scatter more energy in other directions. The surface structures of walls, furniture, and other objects may directly affect whether a reflected path can be used effectively. The specific effect also depends on the roughness distribution and the angle of incidence."
-      },
-      {
-        "type": "p",
-        "text": "When the direct path is blocked, natural reflections in the environment can sometimes provide an alternative route. For example, a signal may reach the receiver by reflecting off a wall or another surface to bypass an obstacle."
-      },
-      {
-        "type": "p",
-        "text": "The challenge is that the system needs to know which surfaces can provide useful reflected paths and where the transmitter and receiver should point their beams."
-      },
-      {
-        "type": "p",
-        "text": "This is where environmental sensing or a channel map can help. Information about the surroundings allows the system to identify potential reflecting surfaces and guide the search for alternative paths and beam directions. However, even when a reflected path exists geometrically, its propagation loss may be too high to provide sufficient received power."
-      },
-      {
-        "type": "figure",
-        "src": "assets/notes/blocked-link-wall-reflection.png",
-        "alt": "A direct wireless path is blocked by a person while a wall-reflected path remains available with lower received signal strength.",
-        "width": 941,
-        "height": 967,
-        "maxWidth": 640,
-        "webpSrcset": "assets/notes/webp/blocked-link-wall-reflection-640.webp 640w, assets/notes/webp/blocked-link-wall-reflection-941.webp 941w"
-      },
-      {
-        "type": "p",
-        "text": "Beyond natural reflections, a reconfigurable intelligent surface (RIS) offers a more actively controllable way to shape a reflected path."
-      },
-      {
-        "type": "p",
-        "text": "An RIS consists of multiple controllable reflecting elements. By adjusting their reflection phases, the system can control the relative phases of the reflected electromagnetic waves so that they combine as coherently as possible near the receiver, strengthening the signal in the target direction."
-      },
-      {
-        "type": "p",
-        "text": "Rather than relying entirely on existing natural reflections, an RIS allows the system to deliberately shape the reflected path to some extent. This offers another possibility for establishing an alternative route around an obstacle."
-      },
-      {
-        "type": "figure",
-        "src": "assets/notes/ris-reflected-path.png",
-        "alt": "A reconfigurable intelligent surface redirects a reflected wireless path around a line-of-sight blockage.",
-        "width": 320,
-        "height": 320,
-        "maxWidth": 320,
-        "webpSrcset": "assets/notes/webp/ris-reflected-path-320.webp 320w"
-      },
-      {
-        "type": "h3",
-        "text": "2.3 Atmospheric Absorption and Usable Spectrum"
-      },
-      {
-        "type": "p",
-        "text": "Obstacles and surface reflections are not the only factors that THz communication needs to account for."
-      },
-      {
-        "type": "p",
-        "text": "Atmospheric molecules, including water vapour and oxygen, absorb electromagnetic energy near specific molecular resonance frequencies, producing frequency-selective propagation loss. As a result, propagation characteristics can differ substantially across THz frequency bands."
-      },
-      {
-        "type": "p",
-        "text": "Absorption is strong near certain frequencies, while other frequency ranges offer transmission windows with relatively low loss."
-      },
-      {
-        "type": "p",
-        "text": "The bandwidth that a THz system can actually use therefore depends not only on spectrum availability, but also on factors such as carrier frequency, humidity, and communication distance."
-      },
-      {
-        "type": "p",
-        "text": "In other words, THz communication requires both sufficiently wide spectrum and frequency ranges in which that spectrum can be used effectively under actual propagation conditions."
-      },
-      {
-        "type": "h2",
-        "text": "3. Antenna Arrays: Compensating for Propagation Loss with High Gain"
-      },
-      {
-        "type": "p",
-        "text": "The propagation characteristics discussed above mean that THz links often need higher antenna gain to compensate for propagation loss."
-      },
-      {
-        "type": "p",
-        "text": "Antenna gain and effective aperture are related by:"
+        "text": "In a simple channel model, Willie's received signal can be written as:"
       },
       {
         "type": "equation",
-        "text": "Aₑ = Gλ² / (4π)"
+        "text": "H₀: Yᵢ = Zᵢ\nH₁: Yᵢ = h_W Xᵢ + Zᵢ,   i = 1, …, n",
+        "parts": [
+          {
+            "text": "H₀: Yᵢ = Zᵢ\nH₁: Yᵢ = "
+          },
+          {
+            "text": "h"
+          },
+          {
+            "tag": "sub",
+            "text": "W"
+          },
+          {
+            "text": " Xᵢ + Zᵢ,   i = 1, …, n"
+          }
+        ]
       },
       {
         "type": "p",
-        "text": "Here, Aₑ is the effective antenna aperture, G is the antenna gain, and λ is the wavelength."
+        "text": "Here, Yᵢ is the signal received by Willie, Zᵢ is the background noise, Xᵢ is Alice's transmitted signal, and h_W is the channel coefficient from Alice to Willie.",
+        "parts": [
+          {
+            "text": "Here, Yᵢ is the signal received by Willie, Zᵢ is the background noise, Xᵢ is Alice's transmitted signal, and "
+          },
+          {
+            "text": "h"
+          },
+          {
+            "tag": "sub",
+            "text": "W"
+          },
+          {
+            "text": " is the channel coefficient from Alice to Willie."
+          }
+        ]
       },
       {
         "type": "p",
-        "text": "For a given antenna gain, a shorter wavelength corresponds to a smaller effective aperture. At the same time, shorter wavelengths allow more antenna elements to fit within the same physical area."
+        "text": "The goal of covert communication is to make the received signals under these two hypotheses as difficult to distinguish as possible."
       },
       {
         "type": "p",
-        "text": "By combining many antenna elements into an array and controlling the phases of the signals transmitted by different elements, the system can use coherent superposition to form a directional beam with high gain."
+        "text": "Willie can use a detector to decide whether communication is taking place, but two kinds of error are possible: a false alarm (P_FA), in which he declares communication when none is occurring, and a missed detection (P_MD), in which he fails to detect an ongoing transmission.",
+        "parts": [
+          {
+            "text": "Willie can use a detector to decide whether communication is taking place, but two kinds of error are possible: a false alarm ("
+          },
+          {
+            "text": "P"
+          },
+          {
+            "tag": "sub",
+            "text": "FA"
+          },
+          {
+            "text": "), in which he declares communication when none is occurring, and a missed detection ("
+          },
+          {
+            "text": "P"
+          },
+          {
+            "tag": "sub",
+            "text": "MD"
+          },
+          {
+            "text": "), in which he fails to detect an ongoing transmission."
+          }
+        ]
       },
       {
         "type": "p",
-        "text": "This is why large antenna arrays and beamforming are so important in THz communication: they concentrate limited transmit power in the target direction, increasing the signal strength at the receiver."
-      },
-      {
-        "type": "h3",
-        "text": "3.1 The Near Field: From Beam Steering to Spatial Focusing"
-      },
-      {
-        "type": "p",
-        "text": "With a large array and a short operating wavelength, the propagation distances from different positions on the array to the receiver may differ enough to matter, even over relatively short indoor distances."
-      },
-      {
-        "type": "p",
-        "text": "These path-length differences produce different phase shifts, making wavefront curvature impossible to ignore."
-      },
-      {
-        "type": "p",
-        "text": "The Rayleigh distance is commonly used to estimate the boundary between the near field and the far field:"
+        "text": "Covertness can be measured by the minimum sum of these two error probabilities over all detectors:"
       },
       {
         "type": "equation",
-        "text": "R ≈ 2D² / λ"
+        "text": "ξ* = min_detector (P_FA + P_MD) ≥ 1 − ε",
+        "parts": [
+          {
+            "text": "ξ* = "
+          },
+          {
+            "text": "min"
+          },
+          {
+            "tag": "sub",
+            "text": "detector"
+          },
+          {
+            "text": " ("
+          },
+          {
+            "text": "P"
+          },
+          {
+            "tag": "sub",
+            "text": "FA"
+          },
+          {
+            "text": " + "
+          },
+          {
+            "text": "P"
+          },
+          {
+            "tag": "sub",
+            "text": "MD"
+          },
+          {
+            "text": ") ≥ 1 − ε"
+          }
+        ]
       },
       {
         "type": "p",
-        "text": "Here, D is the physical aperture of the antenna array and λ is the wavelength."
+        "text": "When ξ* is close to 1, Willie has difficulty distinguishing H₀ from H₁. For hypotheses with equal prior probabilities, the minimum average detection error probability is ξ*/2."
       },
       {
         "type": "p",
-        "text": "For example, at 300 GHz, the wavelength is about 1 mm. If the array aperture is 20 cm, the corresponding Rayleigh distance is approximately 80 m. An indoor receiver may therefore lie in the radiative near field, where the wavefront still has noticeable curvature."
-      },
-      {
-        "type": "p",
-        "text": "In the far field, the wavefront can usually be approximated as a plane wave, and the array mainly controls the beam direction by adjusting the relative phases across its elements."
-      },
-      {
-        "type": "p",
-        "text": "In the near field, the propagation distance from each position on the array to the target receiver differs. Beam control therefore needs to account for both the direction and the distance of the receiver relative to the array."
-      },
-      {
-        "type": "figure",
-        "src": "assets/notes/plane-and-spherical-wavefronts.png",
-        "alt": "Side-by-side comparison of a uniform plane wave with parallel propagation paths and a non-uniform spherical wave with curved wavefronts and varying amplitudes across an antenna array.",
-        "caption": "Plane-wave approximation in the far field (left) and spherical-wave propagation in the near field (right).",
-        "width": 547,
-        "height": 353,
-        "maxWidth": 547,
-        "webpSrcset": "assets/notes/webp/plane-and-spherical-wavefronts-547.webp 547w"
-      },
-      {
-        "type": "p",
-        "text": "By compensating for the different propagation distances from individual elements to the target point, the system can make their signals arrive in phase at that position, concentrating energy at a specific point in space."
-      },
-      {
-        "type": "p",
-        "text": "This is the basic idea behind near-field focusing, and it provides a foundation for near-field wavefront engineering."
-      },
-      {
-        "type": "p",
-        "text": "Near-field wavefront engineering can also shape the path of a beam. For example, a carefully designed phase profile can make the strongest part of a THz beam follow a curved trajectory around an obstacle, helping maintain a wireless link when the direct path is blocked."
-      },
-      {
-        "type": "figure",
-        "src": "assets/notes/curved-thz-beams-wavefront-engineering.png",
-        "alt": "Conceptual illustration of curved terahertz beams linking an indoor access point to devices around people and furniture.",
-        "caption": "Illustration by the Mittleman Group, via Brown University.",
-        "width": 1600,
-        "height": 1169,
-        "maxWidth": 680,
-        "webpSrcset": "assets/notes/webp/curved-thz-beams-wavefront-engineering-640.webp 640w, assets/notes/webp/curved-thz-beams-wavefront-engineering-960.webp 960w, assets/notes/webp/curved-thz-beams-wavefront-engineering-1600.webp 1600w"
+        "text": "Two other concepts worth noting are channel use and blocklength. A channel use is one input–output opportunity in the channel model, while the blocklength n is the number of channel uses spanned by a codeword. The length of a transmission is therefore an important resource in covert communication."
       },
       {
         "type": "h2",
-        "text": "4. Beam Alignment: A Challenge That Continues After Connection"
+        "text": "2. The Square-Root Law"
       },
       {
         "type": "p",
-        "text": "High-gain antenna arrays help THz links overcome propagation loss, but this high gain usually comes with narrower beams."
+        "text": "In the classical additive white Gaussian noise (AWGN) model, if Willie knows the background noise statistics, increasing the number of observations n allows him to estimate the average received energy more accurately by accumulating more data."
       },
       {
         "type": "p",
-        "text": "A narrow beam concentrates more energy in the target direction, while also requiring more precise alignment between the transmitter and receiver."
+        "text": "Suppose the background noise variance is σ² and Alice's signal increases the received signal variance by q. Define:"
+      },
+      {
+        "type": "equation",
+        "text": "r = q / σ² ≪ 1"
       },
       {
         "type": "p",
-        "text": "Before establishing a communication link, the system first needs to find a suitable pair of transmit and receive beams. This process is commonly called beam training or beam search."
+        "text": "For independent, real-valued Gaussian observations at low signal power, the Kullback–Leibler (KL) divergence between the distributions under the two hypotheses is approximately:"
+      },
+      {
+        "type": "equation",
+        "text": "D(P₁ⁿ ∥ P₀ⁿ) ≈ nr² / 4"
       },
       {
         "type": "p",
-        "text": "Finding a suitable beam pair, however, does not resolve the whole problem. Once the connection is established, the system must continue to maintain beam alignment."
+        "text": "Limiting Willie's ability to distinguish H₀ from H₁ requires controlling the difference between these distributions. Under the conditions of the classical square-root law, this means:"
+      },
+      {
+        "type": "equation",
+        "text": "r = O(1/√n)"
       },
       {
         "type": "p",
-        "text": "For example, as a user moves, their position and orientation relative to the base station change. A beam that was initially aligned with the user may gradually drift away from the target, reducing the received signal strength."
+        "text": "As the blocklength increases, Alice must therefore reduce the signal power received at Willie on the order of 1/√n."
       },
       {
         "type": "p",
-        "text": "Similarly, a person or another object entering the propagation path can suddenly block the link."
+        "text": "With Bob also operating in the low-SNR regime, the information transmitted per channel use is approximately proportional to the SNR. This leads to:"
+      },
+      {
+        "type": "equation",
+        "text": "Total covert bits: O(√n)\nBits per channel use: O(1/√n)"
       },
       {
         "type": "p",
-        "text": "Beam management therefore involves both finding suitable beams during initial access and continuously tracking the environment and the user's state during communication, so that beam directions can be adjusted as conditions change."
+        "text": "This is the classical square-root law."
+      },
+      {
+        "type": "p",
+        "text": "It does not mean that a longer transmission carries less information. The total amount of information still increases with n, but it grows as √n rather than linearly with n."
+      },
+      {
+        "type": "p",
+        "text": "I find this result interesting: the longer communication continues, the more opportunities Willie has to accumulate evidence, so Alice must further limit her signal strength. Low power is the price of hiding from an observer who keeps watching."
       },
       {
         "type": "h2",
-        "text": "5. How Can Sensing Help Maintain Reliable THz Communication?"
+        "text": "3. Channel Uncertainty and Covertness Metrics"
       },
       {
         "type": "p",
-        "text": "This is one of the main reasons I see a natural connection between THz communication and sensing."
+        "text": "The preceding analysis assumes that Willie knows the background noise statistics. In a real wireless environment, however, an observer may not have accurate knowledge of this information."
       },
       {
         "type": "p",
-        "text": "Because THz communication relies heavily on directional beams, the system needs timely information about the user's position and motion, as well as changes in the surrounding environment."
+        "text": "It helps to distinguish two kinds of uncertainty: uncertainty about the signal under H₁, and uncertainty about the background noise under H₀."
       },
       {
         "type": "p",
-        "text": "By sensing the user's motion, the system can estimate where the user is likely to be next and adjust the beam in advance, rather than waiting until the current beam has drifted off target and communication quality has already declined."
+        "text": "Random noise samples and unknown background noise power are different sources of uncertainty. With a stable, known noise baseline, Willie can discover an additional signal by repeatedly averaging his observations. If the background noise power itself is uncertain, however, the same change in received energy may be explained as normal background variation."
       },
       {
         "type": "p",
-        "text": "Environmental sensing can also help identify potential blockers. When the system detects an object approaching the current propagation path, it can start looking for an alternative reflected path or switch to another available communication link before blockage occurs."
+        "text": "Uncertainty under H₁ can often improve the constant factor in the square-root law, allowing Alice to transmit more covert information while the growth still remains proportional to √n."
       },
       {
         "type": "p",
-        "text": "Sensing can therefore provide environmental information and support beam search, beam tracking, and link recovery."
+        "text": "Uncertainty under H₀ is more interesting in this respect. If Willie cannot accurately determine the background noise power, and that uncertainty persists as the number of observations grows, some models can allow covert information to grow faster than the traditional square-root scaling."
       },
       {
         "type": "p",
-        "text": "There is an interesting tradeoff here: narrower beams generally offer higher antenna gain, but they also require more accurate alignment and more frequent updates."
+        "text": "Beyond uncertainty itself, another important question is how to evaluate covertness. Suppose the system has a random state S that is known to Willie, such as a channel state or noise power level. Three different covertness metrics can be used:"
       },
       {
         "type": "p",
-        "text": "This is why I see such a close connection between THz communication and sensing. The more a communication system relies on highly directional beams, the more precisely it needs to know where the user is, what potential obstacles are nearby, and how those objects are moving."
+        "text": "Average:",
+        "parts": [
+          {
+            "tag": "strong",
+            "text": "Average:"
+          }
+        ]
+      },
+      {
+        "type": "equation",
+        "text": "E_S[ξ*(S)] ≥ 1 − ε",
+        "parts": [
+          {
+            "text": "E"
+          },
+          {
+            "tag": "sub",
+            "text": "S"
+          },
+          {
+            "text": "[ξ*(S)] ≥ 1 − ε"
+          }
+        ]
       },
       {
         "type": "p",
-        "text": "From this perspective, sensing is more than an extra feature added to a communication system. It is an important part of helping future THz systems adapt to dynamic propagation environments and maintain reliable communication."
+        "text": "Outage:",
+        "parts": [
+          {
+            "tag": "strong",
+            "text": "Outage:"
+          }
+        ]
+      },
+      {
+        "type": "equation",
+        "text": "Pr_S{ξ*(S) < 1 − ε} ≤ δ",
+        "parts": [
+          {
+            "text": "Pr"
+          },
+          {
+            "tag": "sub",
+            "text": "S"
+          },
+          {
+            "text": "{ξ*(S) < 1 − ε} ≤ δ"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Worst-case:",
+        "parts": [
+          {
+            "tag": "strong",
+            "text": "Worst-case:"
+          }
+        ]
+      },
+      {
+        "type": "equation",
+        "text": "inf_s ξ*(s) ≥ 1 − ε",
+        "parts": [
+          {
+            "text": "inf"
+          },
+          {
+            "tag": "sub",
+            "text": "s"
+          },
+          {
+            "text": " ξ*(s) ≥ 1 − ε"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These metrics express different security requirements. The average metric concerns mean covertness performance. The outage metric concerns the probability that covertness falls below the requirement. The worst-case metric requires every possible state to satisfy the covertness condition."
+      },
+      {
+        "type": "p",
+        "text": "The same channel uncertainty may therefore improve average covertness while increasing outage risk. For a particular system, it is important to choose a metric that matches its actual requirements."
+      },
+      {
+        "type": "h2",
+        "text": "4. Physical-Layer Security"
+      },
+      {
+        "type": "p",
+        "text": "Physical-layer security focuses on protecting the information content of a transmission that is already taking place."
+      },
+      {
+        "type": "p",
+        "text": "Bob and Eve may receive the same transmitted signal through different propagation paths, resulting in different reception quality. If Bob has a better channel than Eve, Alice can use that channel advantage to keep the information secret."
+      },
+      {
+        "type": "p",
+        "text": "This advantage can arise naturally from the propagation environment or be created through system design. For example:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          {
+            "text": "Beamforming: Concentrates more useful energy toward Bob.",
+            "parts": [
+              {
+                "tag": "strong",
+                "text": "Beamforming:"
+              },
+              {
+                "text": " Concentrates more useful energy toward Bob."
+              }
+            ]
+          },
+          {
+            "text": "Artificial Noise: Injects artificial noise toward Eve without substantially degrading Bob's reception.",
+            "parts": [
+              {
+                "tag": "strong",
+                "text": "Artificial Noise:"
+              },
+              {
+                "text": " Injects artificial noise toward Eve without substantially degrading Bob's reception."
+              }
+            ]
+          },
+          {
+            "text": "Transmission Opportunity Selection: Chooses more favourable times, frequencies, or channel states for transmission.",
+            "parts": [
+              {
+                "tag": "strong",
+                "text": "Transmission Opportunity Selection:"
+              },
+              {
+                "text": " Chooses more favourable times, frequencies, or channel states for transmission."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For a simple real-valued Gaussian wiretap channel, the secrecy capacity is:"
+      },
+      {
+        "type": "equation",
+        "text": "C_s = [C_B − C_E]⁺\n= [½ log₂(1 + γ_B) − ½ log₂(1 + γ_E)]⁺",
+        "parts": [
+          {
+            "text": "C"
+          },
+          {
+            "tag": "sub",
+            "text": "s"
+          },
+          {
+            "text": " = ["
+          },
+          {
+            "text": "C"
+          },
+          {
+            "tag": "sub",
+            "text": "B"
+          },
+          {
+            "text": " − "
+          },
+          {
+            "text": "C"
+          },
+          {
+            "tag": "sub",
+            "text": "E"
+          },
+          {
+            "text": "]⁺\n= [½ log₂(1 + "
+          },
+          {
+            "text": "γ"
+          },
+          {
+            "tag": "sub",
+            "text": "B"
+          },
+          {
+            "text": ") − ½ log₂(1 + "
+          },
+          {
+            "text": "γ"
+          },
+          {
+            "tag": "sub",
+            "text": "E"
+          },
+          {
+            "text": ")]⁺"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Here, C_B and C_E are the channel capacities of Bob and Eve, respectively; γ_B and γ_E are their received SNRs; and [x]⁺ = max(x, 0).",
+        "parts": [
+          {
+            "text": "Here, "
+          },
+          {
+            "text": "C"
+          },
+          {
+            "tag": "sub",
+            "text": "B"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "C"
+          },
+          {
+            "tag": "sub",
+            "text": "E"
+          },
+          {
+            "text": " are the channel capacities of Bob and Eve, respectively; "
+          },
+          {
+            "text": "γ"
+          },
+          {
+            "tag": "sub",
+            "text": "B"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "γ"
+          },
+          {
+            "tag": "sub",
+            "text": "E"
+          },
+          {
+            "text": " are their received SNRs; and [x]⁺ = max(x, 0)."
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This formula directly expresses the design goal of PLS: improve Bob's reception while reducing the useful information available to Eve. The difference between their channel capacities determines the achievable secrecy rate."
+      },
+      {
+        "type": "h2",
+        "text": "5. Wiretap Coding and Secure Communication"
+      },
+      {
+        "type": "p",
+        "text": "Gaining a channel advantage is only the first step. The system also needs suitable coding to protect the transmitted content. This is where wiretap coding comes in."
+      },
+      {
+        "type": "p",
+        "text": "I find it helpful to picture a codebook as a collection of waveforms that might be transmitted. Alice can prepare several possible codewords for the same message and randomly choose one to transmit:"
+      },
+      {
+        "type": "equation",
+        "text": "Message m + private random choice r → codeword xⁿ(m, r)"
+      },
+      {
+        "type": "p",
+        "text": "The codebook and the way codewords are grouped can be public, while the random choice r remains private from Eve."
+      },
+      {
+        "type": "p",
+        "text": "Through his better channel, Bob can reliably identify the corresponding codeword and recover the message. Eve's poorer channel, meanwhile, may prevent her from determining which message Alice actually sent, even when she knows the entire codebook."
+      },
+      {
+        "type": "p",
+        "text": "With suitable coding rates and randomization, both of the following can hold:"
+      },
+      {
+        "type": "equation",
+        "text": "Bob: Pr{M̂_B ≠ M} → 0\nEve: I(M; Z_Eⁿ | C) → 0",
+        "parts": [
+          {
+            "text": "Bob: Pr{"
+          },
+          {
+            "text": "M̂"
+          },
+          {
+            "tag": "sub",
+            "text": "B"
+          },
+          {
+            "text": " ≠ M} → 0\nEve: I(M; "
+          },
+          {
+            "text": "Z"
+          },
+          {
+            "tag": "sub",
+            "text": "E"
+          },
+          {
+            "text": "ⁿ | C) → 0"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The first condition says that Bob's decoding error probability approaches zero. The second says that the information Eve obtains about the original message approaches zero, a typical expression of strong secrecy."
+      },
+      {
+        "type": "p",
+        "text": "Wiretap coding therefore does not prevent Eve from seeing the signal. It prevents her from learning the message effectively from her received signal, even when she knows the coding structure."
+      },
+      {
+        "type": "p",
+        "text": "Looking back at these two approaches, covert communication aims to hide communication activity, while PLS aims to protect its content. They can work alongside traditional cryptography and other security mechanisms to provide protection at different levels. Who knows how these ideas will develop in the future?"
       }
     ]
   },
@@ -1916,586 +2138,364 @@ window.BLOG_POSTS = [
     ]
   },
   {
-    "slug": "covert-communication-and-physical-layer-security",
-    "title": "Covert Communication and Physical-Layer Security",
+    "slug": "thz-bandwidth-and-beam-alignment",
+    "title": "THz Propagation and Beam Alignment",
     "lang": "en",
     "published": true,
-    "summary": "My understanding of covert communication, the square-root law, uncertainty and covertness metrics, physical-layer security, and wiretap coding.",
+    "summary": "How wide bandwidth, THz propagation, antenna arrays, and beam alignment connect to sensing-assisted link reliability.",
     "blocks": [
       {
         "type": "p",
-        "text": "In wireless communication, security can mean more than preventing others from reading the transmitted information. It can also mean preventing them from knowing that communication is taking place."
+        "text": "Terahertz (THz) communication has attracted widespread interest, largely because it offers extremely wide available bandwidths. Compared with conventional microwave and millimetre-wave communication, the THz band opens up new possibilities for higher data rates. However, wider spectrum does not make reliable communication links easy to establish. As the carrier frequency increases, propagation loss, blockage, atmospheric absorption, and beam alignment become more significant challenges."
       },
       {
         "type": "p",
-        "text": "These correspond to two different security goals: covert communication focuses on whether communication activity can be detected, while physical-layer security (PLS) focuses on whether the transmitted information can be learned by an eavesdropper."
+        "text": "The central question in THz communication is therefore not only how to make use of greater bandwidth, but also how to establish and maintain reliable wireless connections in complex propagation environments. Starting with the appeal of bandwidth, I will discuss THz propagation, antenna arrays, and the connection between beam management and sensing."
+      },
+      {
+        "type": "h2",
+        "text": "1. Why Is THz Bandwidth So Attractive?"
       },
       {
         "type": "p",
-        "text": "In these settings, Willie typically denotes an observer trying to detect communication activity, while Eve denotes an eavesdropper trying to learn the message. Both approaches use the physical properties of wireless channels to provide protection, but they address different questions."
+        "text": "One direct way to increase data rates is to increase the available bandwidth, without relying entirely on higher-order modulation to improve spectral efficiency."
+      },
+      {
+        "type": "p",
+        "text": "According to Shannon's channel capacity formula:"
+      },
+      {
+        "type": "equation",
+        "text": "C = B log₂(1 + SNR)"
+      },
+      {
+        "type": "p",
+        "text": "Here, B is the bandwidth and SNR is the signal-to-noise ratio. If the SNR remains constant, channel capacity increases linearly with bandwidth."
+      },
+      {
+        "type": "p",
+        "text": "In practical communication systems, however, the received power is usually limited. As bandwidth increases, so does the total thermal noise power collected by the receiver:"
+      },
+      {
+        "type": "equation",
+        "text": "SNR = Pᵣ / (N₀B)"
+      },
+      {
+        "type": "p",
+        "text": "Here, Pᵣ is the received power and N₀ is the noise power spectral density."
+      },
+      {
+        "type": "p",
+        "text": "This means that increasing bandwidth alone cannot make the data rate grow linearly without limit. Even so, wider spectrum still offers substantial room for higher data rates, especially as spectrum in conventional frequency bands becomes increasingly scarce."
+      },
+      {
+        "type": "p",
+        "text": "The value of bandwidth also extends beyond communication. For a monostatic radar system, range resolution is approximately:"
+      },
+      {
+        "type": "equation",
+        "text": "ΔR = c / (2B)"
+      },
+      {
+        "type": "p",
+        "text": "Here, c is the speed of light. For example, a bandwidth of 10 GHz provides a range resolution of about 1.5 cm. The greater the bandwidth, the easier it is to distinguish two targets that are very close together in range."
+      },
+      {
+        "type": "p",
+        "text": "Wideband THz systems therefore offer potential benefits for both high-speed data transmission and high-resolution sensing."
       },
       {
         "type": "figure",
-        "src": "assets/notes/covert-vs-physical-layer-security-v2.png",
-        "alt": "Observation-focused comparison: Willie faces similar noise-only and signal-plus-noise observations with overlapping distributions; Eve observes a transmission but remains uncertain between message candidates, while Bob recovers the intended message.",
-        "width": 2352,
-        "height": 1268,
-        "maxWidth": 800,
-        "webpSrcset": "assets/notes/webp/covert-vs-physical-layer-security-v2-640.webp 640w, assets/notes/webp/covert-vs-physical-layer-security-v2-960.webp 960w, assets/notes/webp/covert-vs-physical-layer-security-v2-1600.webp 1600w"
+        "src": "assets/notes/thz-link.svg?v=2",
+        "alt": "A flow diagram connecting wide bandwidth and short wavelength to their benefits, link constraints, and sensing-assisted control.",
+        "width": 900,
+        "height": 650
       },
       {
         "type": "h2",
-        "text": "1. Covert Communication"
+        "text": "2. THz Propagation and Practical Challenges"
       },
       {
         "type": "p",
-        "text": "The central idea of covert communication is to make Alice's transmitted signal blend as closely as possible into the background noise that Willie already expects to receive."
+        "text": "THz communication is particularly well suited to short-range applications that require high data rates, such as indoor wireless communication and densely deployed outdoor hotspots. Typical communication distances may range from a few metres to a few tens of metres, usually within 100 m. Inter-satellite communication is another application worth exploring: the main propagation path through space is free from atmospheric gas absorption, although any atmospheric propagation near a terminal still needs to be considered."
       },
       {
         "type": "p",
-        "text": "Willie needs to distinguish between two hypotheses:"
+        "text": "To understand why THz links can be difficult to maintain, we first need to look at their propagation characteristics."
       },
       {
-        "type": "ul",
-        "items": [
-          "H₀: Alice is not transmitting.",
-          "H₁: Alice is transmitting."
-        ]
+        "type": "h3",
+        "text": "2.1 Short Wavelengths Make the Environment More Important"
       },
       {
         "type": "p",
-        "text": "In a simple channel model, Willie's received signal can be written as:"
-      },
-      {
-        "type": "equation",
-        "text": "H₀: Yᵢ = Zᵢ\nH₁: Yᵢ = h_W Xᵢ + Zᵢ,   i = 1, …, n",
-        "parts": [
-          {
-            "text": "H₀: Yᵢ = Zᵢ\nH₁: Yᵢ = "
-          },
-          {
-            "text": "h"
-          },
-          {
-            "tag": "sub",
-            "text": "W"
-          },
-          {
-            "text": " Xᵢ + Zᵢ,   i = 1, …, n"
-          }
-        ]
+        "text": "One defining feature of the THz band is its very short wavelength. Across roughly 0.1–10 THz, for example, the wavelength decreases from about 3 mm to 30 μm."
       },
       {
         "type": "p",
-        "text": "Here, Yᵢ is the signal received by Willie, Zᵢ is the background noise, Xᵢ is Alice's transmitted signal, and h_W is the channel coefficient from Alice to Willie.",
-        "parts": [
-          {
-            "text": "Here, Yᵢ is the signal received by Willie, Zᵢ is the background noise, Xᵢ is Alice's transmitted signal, and "
-          },
-          {
-            "text": "h"
-          },
-          {
-            "tag": "sub",
-            "text": "W"
-          },
-          {
-            "text": " is the channel coefficient from Alice to Willie."
-          }
-        ]
+        "text": "As the wavelength becomes shorter, obstacles and surface structures in the surrounding environment have a more pronounced effect on signal propagation."
       },
       {
         "type": "p",
-        "text": "The goal of covert communication is to make the received signals under these two hypotheses as difficult to distinguish as possible."
+        "text": "At lower microwave frequencies, diffraction can help electromagnetic waves bend around some obstacles. With a shorter wavelength, however, the same obstacle becomes electrically larger, and diffraction generally becomes weaker."
       },
       {
         "type": "p",
-        "text": "Willie can use a detector to decide whether communication is taking place, but two kinds of error are possible: a false alarm (P_FA), in which he declares communication when none is occurring, and a missed detection (P_MD), in which he fails to detect an ongoing transmission.",
-        "parts": [
-          {
-            "text": "Willie can use a detector to decide whether communication is taking place, but two kinds of error are possible: a false alarm ("
-          },
-          {
-            "text": "P"
-          },
-          {
-            "tag": "sub",
-            "text": "FA"
-          },
-          {
-            "text": "), in which he declares communication when none is occurring, and a missed detection ("
-          },
-          {
-            "text": "P"
-          },
-          {
-            "tag": "sub",
-            "text": "MD"
-          },
-          {
-            "text": "), in which he fails to detect an ongoing transmission."
-          }
-        ]
+        "text": "A person or another object can therefore cause more severe blockage of a THz link. Compared with lower-frequency communication, THz communication relies more heavily on a clear line-of-sight (LoS) path. Once that direct path is blocked, the link may suffer substantial signal attenuation or even an interruption."
       },
       {
         "type": "p",
-        "text": "Covertness can be measured by the minimum sum of these two error probabilities over all detectors:"
+        "text": "The system therefore needs to do more than find an available propagation path. It also needs to consider whether other paths can maintain communication if the direct path fails."
       },
       {
-        "type": "equation",
-        "text": "ξ* = min_detector (P_FA + P_MD) ≥ 1 − ε",
-        "parts": [
-          {
-            "text": "ξ* = "
-          },
-          {
-            "text": "min"
-          },
-          {
-            "tag": "sub",
-            "text": "detector"
-          },
-          {
-            "text": " ("
-          },
-          {
-            "text": "P"
-          },
-          {
-            "tag": "sub",
-            "text": "FA"
-          },
-          {
-            "text": " + "
-          },
-          {
-            "text": "P"
-          },
-          {
-            "tag": "sub",
-            "text": "MD"
-          },
-          {
-            "text": ") ≥ 1 − ε"
-          }
-        ]
+        "type": "h3",
+        "text": "2.2 Surface Roughness and Reflected Paths"
       },
       {
         "type": "p",
-        "text": "When ξ* is close to 1, Willie has difficulty distinguishing H₀ from H₁. For hypotheses with equal prior probabilities, the minimum average detection error probability is ξ*/2."
+        "text": "Short wavelengths also make small features on ordinary surfaces more important."
       },
       {
         "type": "p",
-        "text": "Two other concepts worth noting are channel use and blocklength. A channel use is one input–output opportunity in the channel model, while the blocklength n is the number of channel uses spanned by a codeword. The length of a transmission is therefore an important resource in covert communication."
+        "text": "Consider a surface variation of 0.1 mm. At 3 GHz, the wavelength is about 10 cm, so this variation is only one-thousandth of a wavelength. At 300 GHz, the wavelength is about 1 mm, and the same variation is already one-tenth of a wavelength."
+      },
+      {
+        "type": "p",
+        "text": "The same surface can therefore exhibit very different electromagnetic behaviour at different frequencies. At THz frequencies, surface roughness can weaken specular reflection and scatter more energy in other directions. The surface structures of walls, furniture, and other objects may directly affect whether a reflected path can be used effectively. The specific effect also depends on the roughness distribution and the angle of incidence."
+      },
+      {
+        "type": "p",
+        "text": "When the direct path is blocked, natural reflections in the environment can sometimes provide an alternative route. For example, a signal may reach the receiver by reflecting off a wall or another surface to bypass an obstacle."
+      },
+      {
+        "type": "p",
+        "text": "The challenge is that the system needs to know which surfaces can provide useful reflected paths and where the transmitter and receiver should point their beams."
+      },
+      {
+        "type": "p",
+        "text": "This is where environmental sensing or a channel map can help. Information about the surroundings allows the system to identify potential reflecting surfaces and guide the search for alternative paths and beam directions. However, even when a reflected path exists geometrically, its propagation loss may be too high to provide sufficient received power."
+      },
+      {
+        "type": "figure",
+        "src": "assets/notes/blocked-link-wall-reflection.png",
+        "alt": "A direct wireless path is blocked by a person while a wall-reflected path remains available with lower received signal strength.",
+        "width": 941,
+        "height": 967,
+        "maxWidth": 640,
+        "webpSrcset": "assets/notes/webp/blocked-link-wall-reflection-640.webp 640w, assets/notes/webp/blocked-link-wall-reflection-941.webp 941w"
+      },
+      {
+        "type": "p",
+        "text": "Beyond natural reflections, a reconfigurable intelligent surface (RIS) offers a more actively controllable way to shape a reflected path."
+      },
+      {
+        "type": "p",
+        "text": "An RIS consists of multiple controllable reflecting elements. By adjusting their reflection phases, the system can control the relative phases of the reflected electromagnetic waves so that they combine as coherently as possible near the receiver, strengthening the signal in the target direction."
+      },
+      {
+        "type": "p",
+        "text": "Rather than relying entirely on existing natural reflections, an RIS allows the system to deliberately shape the reflected path to some extent. This offers another possibility for establishing an alternative route around an obstacle."
+      },
+      {
+        "type": "figure",
+        "src": "assets/notes/ris-reflected-path.png",
+        "alt": "A reconfigurable intelligent surface redirects a reflected wireless path around a line-of-sight blockage.",
+        "width": 320,
+        "height": 320,
+        "maxWidth": 320,
+        "webpSrcset": "assets/notes/webp/ris-reflected-path-320.webp 320w"
+      },
+      {
+        "type": "h3",
+        "text": "2.3 Atmospheric Absorption and Usable Spectrum"
+      },
+      {
+        "type": "p",
+        "text": "Obstacles and surface reflections are not the only factors that THz communication needs to account for."
+      },
+      {
+        "type": "p",
+        "text": "Atmospheric molecules, including water vapour and oxygen, absorb electromagnetic energy near specific molecular resonance frequencies, producing frequency-selective propagation loss. As a result, propagation characteristics can differ substantially across THz frequency bands."
+      },
+      {
+        "type": "p",
+        "text": "Absorption is strong near certain frequencies, while other frequency ranges offer transmission windows with relatively low loss."
+      },
+      {
+        "type": "p",
+        "text": "The bandwidth that a THz system can actually use therefore depends not only on spectrum availability, but also on factors such as carrier frequency, humidity, and communication distance."
+      },
+      {
+        "type": "p",
+        "text": "In other words, THz communication requires both sufficiently wide spectrum and frequency ranges in which that spectrum can be used effectively under actual propagation conditions."
       },
       {
         "type": "h2",
-        "text": "2. The Square-Root Law"
+        "text": "3. Antenna Arrays: Compensating for Propagation Loss with High Gain"
       },
       {
         "type": "p",
-        "text": "In the classical additive white Gaussian noise (AWGN) model, if Willie knows the background noise statistics, increasing the number of observations n allows him to estimate the average received energy more accurately by accumulating more data."
+        "text": "The propagation characteristics discussed above mean that THz links often need higher antenna gain to compensate for propagation loss."
       },
       {
         "type": "p",
-        "text": "Suppose the background noise variance is σ² and Alice's signal increases the received signal variance by q. Define:"
+        "text": "Antenna gain and effective aperture are related by:"
       },
       {
         "type": "equation",
-        "text": "r = q / σ² ≪ 1"
+        "text": "Aₑ = Gλ² / (4π)"
       },
       {
         "type": "p",
-        "text": "For independent, real-valued Gaussian observations at low signal power, the Kullback–Leibler (KL) divergence between the distributions under the two hypotheses is approximately:"
+        "text": "Here, Aₑ is the effective antenna aperture, G is the antenna gain, and λ is the wavelength."
+      },
+      {
+        "type": "p",
+        "text": "For a given antenna gain, a shorter wavelength corresponds to a smaller effective aperture. At the same time, shorter wavelengths allow more antenna elements to fit within the same physical area."
+      },
+      {
+        "type": "p",
+        "text": "By combining many antenna elements into an array and controlling the phases of the signals transmitted by different elements, the system can use coherent superposition to form a directional beam with high gain."
+      },
+      {
+        "type": "p",
+        "text": "This is why large antenna arrays and beamforming are so important in THz communication: they concentrate limited transmit power in the target direction, increasing the signal strength at the receiver."
+      },
+      {
+        "type": "h3",
+        "text": "3.1 The Near Field: From Beam Steering to Spatial Focusing"
+      },
+      {
+        "type": "p",
+        "text": "With a large array and a short operating wavelength, the propagation distances from different positions on the array to the receiver may differ enough to matter, even over relatively short indoor distances."
+      },
+      {
+        "type": "p",
+        "text": "These path-length differences produce different phase shifts, making wavefront curvature impossible to ignore."
+      },
+      {
+        "type": "p",
+        "text": "The Rayleigh distance is commonly used to estimate the boundary between the near field and the far field:"
       },
       {
         "type": "equation",
-        "text": "D(P₁ⁿ ∥ P₀ⁿ) ≈ nr² / 4"
+        "text": "R ≈ 2D² / λ"
       },
       {
         "type": "p",
-        "text": "Limiting Willie's ability to distinguish H₀ from H₁ requires controlling the difference between these distributions. Under the conditions of the classical square-root law, this means:"
-      },
-      {
-        "type": "equation",
-        "text": "r = O(1/√n)"
+        "text": "Here, D is the physical aperture of the antenna array and λ is the wavelength."
       },
       {
         "type": "p",
-        "text": "As the blocklength increases, Alice must therefore reduce the signal power received at Willie on the order of 1/√n."
+        "text": "For example, at 300 GHz, the wavelength is about 1 mm. If the array aperture is 20 cm, the corresponding Rayleigh distance is approximately 80 m. An indoor receiver may therefore lie in the radiative near field, where the wavefront still has noticeable curvature."
       },
       {
         "type": "p",
-        "text": "With Bob also operating in the low-SNR regime, the information transmitted per channel use is approximately proportional to the SNR. This leads to:"
-      },
-      {
-        "type": "equation",
-        "text": "Total covert bits: O(√n)\nBits per channel use: O(1/√n)"
+        "text": "In the far field, the wavefront can usually be approximated as a plane wave, and the array mainly controls the beam direction by adjusting the relative phases across its elements."
       },
       {
         "type": "p",
-        "text": "This is the classical square-root law."
+        "text": "In the near field, the propagation distance from each position on the array to the target receiver differs. Beam control therefore needs to account for both the direction and the distance of the receiver relative to the array."
+      },
+      {
+        "type": "figure",
+        "src": "assets/notes/plane-and-spherical-wavefronts.png",
+        "alt": "Side-by-side comparison of a uniform plane wave with parallel propagation paths and a non-uniform spherical wave with curved wavefronts and varying amplitudes across an antenna array.",
+        "caption": "Plane-wave approximation in the far field (left) and spherical-wave propagation in the near field (right).",
+        "width": 547,
+        "height": 353,
+        "maxWidth": 547,
+        "webpSrcset": "assets/notes/webp/plane-and-spherical-wavefronts-547.webp 547w"
       },
       {
         "type": "p",
-        "text": "It does not mean that a longer transmission carries less information. The total amount of information still increases with n, but it grows as √n rather than linearly with n."
+        "text": "By compensating for the different propagation distances from individual elements to the target point, the system can make their signals arrive in phase at that position, concentrating energy at a specific point in space."
       },
       {
         "type": "p",
-        "text": "I find this result interesting: the longer communication continues, the more opportunities Willie has to accumulate evidence, so Alice must further limit her signal strength. Low power is the price of hiding from an observer who keeps watching."
+        "text": "This is the basic idea behind near-field focusing, and it provides a foundation for near-field wavefront engineering."
+      },
+      {
+        "type": "p",
+        "text": "Near-field wavefront engineering can also shape the path of a beam. For example, a carefully designed phase profile can make the strongest part of a THz beam follow a curved trajectory around an obstacle, helping maintain a wireless link when the direct path is blocked."
+      },
+      {
+        "type": "figure",
+        "src": "assets/notes/curved-thz-beams-wavefront-engineering.png",
+        "alt": "Conceptual illustration of curved terahertz beams linking an indoor access point to devices around people and furniture.",
+        "caption": "Illustration by the Mittleman Group, via Brown University.",
+        "width": 1600,
+        "height": 1169,
+        "maxWidth": 680,
+        "webpSrcset": "assets/notes/webp/curved-thz-beams-wavefront-engineering-640.webp 640w, assets/notes/webp/curved-thz-beams-wavefront-engineering-960.webp 960w, assets/notes/webp/curved-thz-beams-wavefront-engineering-1600.webp 1600w"
       },
       {
         "type": "h2",
-        "text": "3. Channel Uncertainty and Covertness Metrics"
+        "text": "4. Beam Alignment: A Challenge That Continues After Connection"
       },
       {
         "type": "p",
-        "text": "The preceding analysis assumes that Willie knows the background noise statistics. In a real wireless environment, however, an observer may not have accurate knowledge of this information."
+        "text": "High-gain antenna arrays help THz links overcome propagation loss, but this high gain usually comes with narrower beams."
       },
       {
         "type": "p",
-        "text": "It helps to distinguish two kinds of uncertainty: uncertainty about the signal under H₁, and uncertainty about the background noise under H₀."
+        "text": "A narrow beam concentrates more energy in the target direction, while also requiring more precise alignment between the transmitter and receiver."
       },
       {
         "type": "p",
-        "text": "Random noise samples and unknown background noise power are different sources of uncertainty. With a stable, known noise baseline, Willie can discover an additional signal by repeatedly averaging his observations. If the background noise power itself is uncertain, however, the same change in received energy may be explained as normal background variation."
+        "text": "Before establishing a communication link, the system first needs to find a suitable pair of transmit and receive beams. This process is commonly called beam training or beam search."
       },
       {
         "type": "p",
-        "text": "Uncertainty under H₁ can often improve the constant factor in the square-root law, allowing Alice to transmit more covert information while the growth still remains proportional to √n."
+        "text": "Finding a suitable beam pair, however, does not resolve the whole problem. Once the connection is established, the system must continue to maintain beam alignment."
       },
       {
         "type": "p",
-        "text": "Uncertainty under H₀ is more interesting in this respect. If Willie cannot accurately determine the background noise power, and that uncertainty persists as the number of observations grows, some models can allow covert information to grow faster than the traditional square-root scaling."
+        "text": "For example, as a user moves, their position and orientation relative to the base station change. A beam that was initially aligned with the user may gradually drift away from the target, reducing the received signal strength."
       },
       {
         "type": "p",
-        "text": "Beyond uncertainty itself, another important question is how to evaluate covertness. Suppose the system has a random state S that is known to Willie, such as a channel state or noise power level. Three different covertness metrics can be used:"
+        "text": "Similarly, a person or another object entering the propagation path can suddenly block the link."
       },
       {
         "type": "p",
-        "text": "Average:",
-        "parts": [
-          {
-            "tag": "strong",
-            "text": "Average:"
-          }
-        ]
-      },
-      {
-        "type": "equation",
-        "text": "E_S[ξ*(S)] ≥ 1 − ε",
-        "parts": [
-          {
-            "text": "E"
-          },
-          {
-            "tag": "sub",
-            "text": "S"
-          },
-          {
-            "text": "[ξ*(S)] ≥ 1 − ε"
-          }
-        ]
-      },
-      {
-        "type": "p",
-        "text": "Outage:",
-        "parts": [
-          {
-            "tag": "strong",
-            "text": "Outage:"
-          }
-        ]
-      },
-      {
-        "type": "equation",
-        "text": "Pr_S{ξ*(S) < 1 − ε} ≤ δ",
-        "parts": [
-          {
-            "text": "Pr"
-          },
-          {
-            "tag": "sub",
-            "text": "S"
-          },
-          {
-            "text": "{ξ*(S) < 1 − ε} ≤ δ"
-          }
-        ]
-      },
-      {
-        "type": "p",
-        "text": "Worst-case:",
-        "parts": [
-          {
-            "tag": "strong",
-            "text": "Worst-case:"
-          }
-        ]
-      },
-      {
-        "type": "equation",
-        "text": "inf_s ξ*(s) ≥ 1 − ε",
-        "parts": [
-          {
-            "text": "inf"
-          },
-          {
-            "tag": "sub",
-            "text": "s"
-          },
-          {
-            "text": " ξ*(s) ≥ 1 − ε"
-          }
-        ]
-      },
-      {
-        "type": "p",
-        "text": "These metrics express different security requirements. The average metric concerns mean covertness performance. The outage metric concerns the probability that covertness falls below the requirement. The worst-case metric requires every possible state to satisfy the covertness condition."
-      },
-      {
-        "type": "p",
-        "text": "The same channel uncertainty may therefore improve average covertness while increasing outage risk. For a particular system, it is important to choose a metric that matches its actual requirements."
+        "text": "Beam management therefore involves both finding suitable beams during initial access and continuously tracking the environment and the user's state during communication, so that beam directions can be adjusted as conditions change."
       },
       {
         "type": "h2",
-        "text": "4. Physical-Layer Security"
+        "text": "5. How Can Sensing Help Maintain Reliable THz Communication?"
       },
       {
         "type": "p",
-        "text": "Physical-layer security focuses on protecting the information content of a transmission that is already taking place."
+        "text": "This is one of the main reasons I see a natural connection between THz communication and sensing."
       },
       {
         "type": "p",
-        "text": "Bob and Eve may receive the same transmitted signal through different propagation paths, resulting in different reception quality. If Bob has a better channel than Eve, Alice can use that channel advantage to keep the information secret."
+        "text": "Because THz communication relies heavily on directional beams, the system needs timely information about the user's position and motion, as well as changes in the surrounding environment."
       },
       {
         "type": "p",
-        "text": "This advantage can arise naturally from the propagation environment or be created through system design. For example:"
-      },
-      {
-        "type": "ul",
-        "items": [
-          {
-            "text": "Beamforming: Concentrates more useful energy toward Bob.",
-            "parts": [
-              {
-                "tag": "strong",
-                "text": "Beamforming:"
-              },
-              {
-                "text": " Concentrates more useful energy toward Bob."
-              }
-            ]
-          },
-          {
-            "text": "Artificial Noise: Injects artificial noise toward Eve without substantially degrading Bob's reception.",
-            "parts": [
-              {
-                "tag": "strong",
-                "text": "Artificial Noise:"
-              },
-              {
-                "text": " Injects artificial noise toward Eve without substantially degrading Bob's reception."
-              }
-            ]
-          },
-          {
-            "text": "Transmission Opportunity Selection: Chooses more favourable times, frequencies, or channel states for transmission.",
-            "parts": [
-              {
-                "tag": "strong",
-                "text": "Transmission Opportunity Selection:"
-              },
-              {
-                "text": " Chooses more favourable times, frequencies, or channel states for transmission."
-              }
-            ]
-          }
-        ]
+        "text": "By sensing the user's motion, the system can estimate where the user is likely to be next and adjust the beam in advance, rather than waiting until the current beam has drifted off target and communication quality has already declined."
       },
       {
         "type": "p",
-        "text": "For a simple real-valued Gaussian wiretap channel, the secrecy capacity is:"
-      },
-      {
-        "type": "equation",
-        "text": "C_s = [C_B − C_E]⁺\n= [½ log₂(1 + γ_B) − ½ log₂(1 + γ_E)]⁺",
-        "parts": [
-          {
-            "text": "C"
-          },
-          {
-            "tag": "sub",
-            "text": "s"
-          },
-          {
-            "text": " = ["
-          },
-          {
-            "text": "C"
-          },
-          {
-            "tag": "sub",
-            "text": "B"
-          },
-          {
-            "text": " − "
-          },
-          {
-            "text": "C"
-          },
-          {
-            "tag": "sub",
-            "text": "E"
-          },
-          {
-            "text": "]⁺\n= [½ log₂(1 + "
-          },
-          {
-            "text": "γ"
-          },
-          {
-            "tag": "sub",
-            "text": "B"
-          },
-          {
-            "text": ") − ½ log₂(1 + "
-          },
-          {
-            "text": "γ"
-          },
-          {
-            "tag": "sub",
-            "text": "E"
-          },
-          {
-            "text": ")]⁺"
-          }
-        ]
+        "text": "Environmental sensing can also help identify potential blockers. When the system detects an object approaching the current propagation path, it can start looking for an alternative reflected path or switch to another available communication link before blockage occurs."
       },
       {
         "type": "p",
-        "text": "Here, C_B and C_E are the channel capacities of Bob and Eve, respectively; γ_B and γ_E are their received SNRs; and [x]⁺ = max(x, 0).",
-        "parts": [
-          {
-            "text": "Here, "
-          },
-          {
-            "text": "C"
-          },
-          {
-            "tag": "sub",
-            "text": "B"
-          },
-          {
-            "text": " and "
-          },
-          {
-            "text": "C"
-          },
-          {
-            "tag": "sub",
-            "text": "E"
-          },
-          {
-            "text": " are the channel capacities of Bob and Eve, respectively; "
-          },
-          {
-            "text": "γ"
-          },
-          {
-            "tag": "sub",
-            "text": "B"
-          },
-          {
-            "text": " and "
-          },
-          {
-            "text": "γ"
-          },
-          {
-            "tag": "sub",
-            "text": "E"
-          },
-          {
-            "text": " are their received SNRs; and [x]⁺ = max(x, 0)."
-          }
-        ]
+        "text": "Sensing can therefore provide environmental information and support beam search, beam tracking, and link recovery."
       },
       {
         "type": "p",
-        "text": "This formula directly expresses the design goal of PLS: improve Bob's reception while reducing the useful information available to Eve. The difference between their channel capacities determines the achievable secrecy rate."
-      },
-      {
-        "type": "h2",
-        "text": "5. Wiretap Coding and Secure Communication"
+        "text": "There is an interesting tradeoff here: narrower beams generally offer higher antenna gain, but they also require more accurate alignment and more frequent updates."
       },
       {
         "type": "p",
-        "text": "Gaining a channel advantage is only the first step. The system also needs suitable coding to protect the transmitted content. This is where wiretap coding comes in."
+        "text": "This is why I see such a close connection between THz communication and sensing. The more a communication system relies on highly directional beams, the more precisely it needs to know where the user is, what potential obstacles are nearby, and how those objects are moving."
       },
       {
         "type": "p",
-        "text": "I find it helpful to picture a codebook as a collection of waveforms that might be transmitted. Alice can prepare several possible codewords for the same message and randomly choose one to transmit:"
-      },
-      {
-        "type": "equation",
-        "text": "Message m + private random choice r → codeword xⁿ(m, r)"
-      },
-      {
-        "type": "p",
-        "text": "The codebook and the way codewords are grouped can be public, while the random choice r remains private from Eve."
-      },
-      {
-        "type": "p",
-        "text": "Through his better channel, Bob can reliably identify the corresponding codeword and recover the message. Eve's poorer channel, meanwhile, may prevent her from determining which message Alice actually sent, even when she knows the entire codebook."
-      },
-      {
-        "type": "p",
-        "text": "With suitable coding rates and randomization, both of the following can hold:"
-      },
-      {
-        "type": "equation",
-        "text": "Bob: Pr{M̂_B ≠ M} → 0\nEve: I(M; Z_Eⁿ | C) → 0",
-        "parts": [
-          {
-            "text": "Bob: Pr{"
-          },
-          {
-            "text": "M̂"
-          },
-          {
-            "tag": "sub",
-            "text": "B"
-          },
-          {
-            "text": " ≠ M} → 0\nEve: I(M; "
-          },
-          {
-            "text": "Z"
-          },
-          {
-            "tag": "sub",
-            "text": "E"
-          },
-          {
-            "text": "ⁿ | C) → 0"
-          }
-        ]
-      },
-      {
-        "type": "p",
-        "text": "The first condition says that Bob's decoding error probability approaches zero. The second says that the information Eve obtains about the original message approaches zero, a typical expression of strong secrecy."
-      },
-      {
-        "type": "p",
-        "text": "Wiretap coding therefore does not prevent Eve from seeing the signal. It prevents her from learning the message effectively from her received signal, even when she knows the coding structure."
-      },
-      {
-        "type": "p",
-        "text": "Looking back at these two approaches, covert communication aims to hide communication activity, while PLS aims to protect its content. They can work alongside traditional cryptography and other security mechanisms to provide protection at different levels. Who knows how these ideas will develop in the future?"
+        "text": "From this perspective, sensing is more than an extra feature added to a communication system. It is an important part of helping future THz systems adapt to dynamic propagation environments and maintain reliable communication."
       }
     ]
   },

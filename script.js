@@ -536,7 +536,7 @@
           return item;
         }));
         // Loading the notes expands the list immediately above the News anchor.
-        if (mobile.matches && location.hash === "#news") {
+        if (location.hash === "#news") {
           document.getElementById("news")?.scrollIntoView({ block: "start" });
         }
       }, { once: true });
@@ -720,7 +720,7 @@
           if (section.getBoundingClientRect().top <= readingLine) current = section;
         });
         // The short News section may reach the bottom before it reaches the reading line.
-        if (mobile.matches && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
           current = sections.at(-1);
         }
         links.forEach((link) => {

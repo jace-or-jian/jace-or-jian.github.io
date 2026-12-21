@@ -97,14 +97,99 @@
     }
   }
 
+  // Reuse the actual project figures and their original image, PDF and GIF links.
+  // Restore the same gallery order on a narrow screen without cloning any media.
+  function projectLayout(body, index) {
+    const intro = body.querySelector(".project-intro");
+    const framework = body.querySelector(".project-method");
+    const gallery = body.querySelector(".project-figures");
+    const figures = Array.from(gallery.children);
+    const demos = figures.filter(figure => /\.gif$/i.test(figure.querySelector("a").pathname));
+    const controls = document.createElement("div");
+    controls.className = "project-controls";
+    const panels = [];
+    function addPanel(label, items) {
+      if (!items.length) return;
+      const panel = document.createElement("div");
+      panel.className = "project-panel";
+      panel.id = "project-" + (index + 1) + "-" + label.toLowerCase();
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.textContent = label;
+      toggle.setAttribute("aria-controls", panel.id);
+      toggle.addEventListener("click", () => select(panel.hidden ? panel : null));
+      controls.append(toggle);
+      panels.push({ panel, toggle, items });
+    }
+    function select(active) {
+      for (const { panel, toggle } of panels) {
+        panel.hidden = active !== panel;
+        toggle.setAttribute("aria-expanded", String(!panel.hidden));
+      }
+    }
+    addPanel("Framework", [framework]);
+    addPanel("Results", figures.filter(figure => !demos.includes(figure)));
+    addPanel("Demos", demos);
+    return () => {
+      if (desktop.matches) {
+        select(null);
+        intro.append(controls);
+        for (const { panel, items } of panels) {
+          panel.append(...items);
+          body.append(panel);
+        }
+        gallery.remove();
+        body.classList.add("project-compact");
+      } else if (controls.isConnected) {
+        body.classList.remove("project-compact");
+        gallery.append(...figures);
+        body.append(framework, gallery);
+        controls.remove();
+        panels.forEach(({ panel }) => panel.remove());
+      }
+    };
+  }
+
+  const projectLayouts = Array.from(
+    document.querySelectorAll("#projects .project-body-with-method:has(.project-figures)"),
+    projectLayout
+  );
+  const notes = document.querySelector("#notes");
+  const allNotes = document.createElement("a");
+  allNotes.href = "blog.html";
+  allNotes.className = "all-notes";
+  allNotes.textContent = "All notes →";
+
+  function updateNoteCount() {
+    const count = notes.querySelectorAll('.homepage-notes a[href^="blog.html#"]').length;
+    if (count) allNotes.textContent = "All " + count + " notes →";
+  }
+
+  // The homepage fetches its reading list only when Notes comes into view.
+  const noteObserver = new MutationObserver(updateNoteCount);
+  function setCardLayout() {
+    projectLayouts.forEach(update => update());
+    if (!notes) return;
+    if (desktop.matches) {
+      notes.append(allNotes);
+      updateNoteCount();
+      noteObserver.observe(notes.querySelector(".homepage-notes"), { childList: true });
+    } else {
+      noteObserver.disconnect();
+      allNotes.remove();
+    }
+  }
+
   document.querySelector('#desktop-navigation [href="#research"]')?.addEventListener("click", () => {
     overview.open = true;
   });
   window.addEventListener("hashchange", revealResearch);
   setResearchLayout();
+  setCardLayout();
   if (desktop.matches) papers.forEach(addControls);
   desktop.addEventListener("change", () => {
     setResearchLayout();
+    setCardLayout();
     papers.forEach(desktop.matches ? addControls : restoreMobile);
   });
 })();
