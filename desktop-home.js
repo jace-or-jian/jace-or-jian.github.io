@@ -4,8 +4,6 @@
   const papers = document.querySelectorAll("#publications .publication");
   const research = document.querySelector("#research");
   const interests = document.querySelector("#research-strip");
-  const overview = document.createElement("details");
-  const summary = document.createElement("summary");
 
   // Older entries can have only a full author list. Shorten first-author lines on desktop.
   for (const paper of papers) {
@@ -18,23 +16,11 @@
     desktop.addEventListener("change", update);
   }
 
-  // The four topics remain visible. A direct link to Research opens the full section.
-  function revealResearch() {
-    if (desktop.matches && location.hash === "#research") overview.open = true;
-  }
-
+  // Keep the keywords at the Research anchor on desktop and in About on mobile.
   function setResearchLayout() {
     if (!research || !interests) return;
-    if (desktop.matches) {
-      summary.append(interests);
-      overview.append(summary, ...research.children);
-      research.append(overview);
-      revealResearch();
-    } else if (overview.isConnected) {
-      document.querySelector("#about").append(interests);
-      summary.remove();
-      overview.replaceWith(...overview.children);
-    }
+    if (desktop.matches) research.prepend(interests);
+    else if (interests.parentElement === research) document.querySelector("#about").append(interests);
   }
 
   function addControls(paper, index) {
@@ -166,10 +152,6 @@
     else allNotes.remove();
   }
 
-  document.querySelector('#desktop-navigation [href="#research"]')?.addEventListener("click", () => {
-    overview.open = true;
-  });
-  window.addEventListener("hashchange", revealResearch);
   setResearchLayout();
   setCardLayout();
   if (desktop.matches) papers.forEach(addControls);
