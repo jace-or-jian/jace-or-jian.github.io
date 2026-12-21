@@ -1,6 +1,6 @@
 /* Loaded only by the desktop homepage. Keep the navigation and content on one measure. */
 .theme-editorial .page-shell {
-  --portrait-column: clamp(200px, 21vw, 222px);
+  --portrait-column: clamp(160px, 17vw, 180px);
   --intro-gap: clamp(26px, 3vw, 40px);
   margin-top: 36px;
 }
@@ -36,19 +36,13 @@
   font: 400 clamp(32px, 3vw, 34px)/1.15 var(--book);
   letter-spacing: -.03em;
 }
-#about .profile-affiliation {
-  max-width: none;
-  margin: 3px 0 14px;
-  color: var(--muted);
-  font: italic 17px/1.4 var(--book);
-}
 #about #hero-heading, #about #intro-copy {
   max-width: none;
   color: var(--ink);
   font: 400 17px/1.55 var(--book);
   letter-spacing: normal;
 }
-#hero-heading { margin: 0 0 8px; }
+#hero-heading { margin: 10px 0 8px; }
 #intro-copy p + p { margin-top: 10px; }
 #intro-copy p { margin-bottom: 0; }
 #profile-meta {

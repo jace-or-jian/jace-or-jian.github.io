@@ -7,18 +7,17 @@
   const name = document.getElementById("profile-name");
   const profile = name.parentElement;
   const bio = document.querySelector("#about .hero");
-  const { role, affiliation } = window.SITE_DATA.profile;
-  const byline = document.createElement("p");
-  byline.className = "profile-affiliation";
-  byline.textContent = [role?.split(" in ")[0], affiliation].filter(Boolean).join(" · ");
+  const greeting = document.getElementById("hero-heading");
+  const mobileGreeting = greeting.textContent;
 
   // Use the same heading next to the portrait on desktop and in the phone profile.
   function setProfileLayout() {
     if (desktop.matches) {
-      bio.prepend(name, byline);
+      bio.prepend(name);
+      greeting.textContent = "Hi, and welcome! Glad you’re here.";
     } else if (name.parentElement === bio) {
-      byline.remove();
       profile.append(name);
+      greeting.textContent = mobileGreeting;
     }
   }
 
