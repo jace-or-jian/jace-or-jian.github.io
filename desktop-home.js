@@ -4,6 +4,23 @@
   const papers = document.querySelectorAll("#publications .publication");
   const research = document.querySelector("#research");
   const interests = document.querySelector("#research-strip");
+  const name = document.getElementById("profile-name");
+  const profile = name.parentElement;
+  const bio = document.querySelector("#about .hero");
+  const { role, affiliation } = window.SITE_DATA.profile;
+  const byline = document.createElement("p");
+  byline.className = "profile-affiliation";
+  byline.textContent = [role?.split(" in ")[0], affiliation].filter(Boolean).join(" · ");
+
+  // Use the same heading next to the portrait on desktop and in the phone profile.
+  function setProfileLayout() {
+    if (desktop.matches) {
+      bio.prepend(name, byline);
+    } else if (name.parentElement === bio) {
+      byline.remove();
+      profile.append(name);
+    }
+  }
 
   // Older entries can have only a full author list. Shorten first-author lines on desktop.
   for (const paper of papers) {
@@ -152,10 +169,12 @@
     else allNotes.remove();
   }
 
+  setProfileLayout();
   setResearchLayout();
   setCardLayout();
   if (desktop.matches) papers.forEach(addControls);
   desktop.addEventListener("change", () => {
+    setProfileLayout();
     setResearchLayout();
     setCardLayout();
     papers.forEach(desktop.matches ? addControls : restoreMobile);
